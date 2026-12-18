@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>                                                    <!-- Author: ryan. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">                                                       <!-- The activity supplies insets. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/backButton"
+        style="@style/TextAction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        app:icon="@drawable/ic_back"
+        android:text="@string/agent_back" />                                              <!-- Return to the previous screen. -->
+
+    <ScrollView
+        android:id="@+id/agentScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">                                                      <!-- Keep all results reachable on compact screens. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">                                                 <!-- Shared page margins. -->
+            <TextView
+                style="@style/PageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/agent_open" />                                      <!-- Weekly review title. -->
+
+            <TextView
+                style="@style/AgentBody"
+                android:textColor="@color/muted"
+                android:text="@string/agent_intro" />                                     <!-- Explain which days are considered. -->
+            <com.google.android.material.card.MaterialCardView style="@style/AgentCard">  <!-- Group the inputs and the action. -->
+                <LinearLayout style="@style/AgentColumn">                                 <!-- Arrange review options vertically. -->
+                    <TextView
+                        style="@style/AgentSection"
+                        android:text="@string/agent_goal" />                              <!-- Prompt for the review topic. -->
+
+                    <RadioGroup
+                        android:id="@+id/goalGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="4dp">                                   <!-- Exactly one goal at a time. -->
+                        <RadioButton
+                            style="@style/AgentGoal"
+                            android:id="@+id/sleepGoal"
+                            android:layout_weight="1"
+                            android:text="@string/agent_sleep" />                         <!-- Review only sleep. -->
+
+                        <RadioButton
+                            style="@style/AgentGoal"
+                            android:id="@+id/exerciseGoal"
+                            android:layout_weight="1.3"
+                            android:text="@string/agent_exercise" />                      <!-- Review only exercise. -->
+
+                        <RadioButton
+                            style="@style/AgentGoal"
+                            android:id="@+id/balanceGoal"
+                            android:layout_weight="0.86"
+                            android:text="@string/agent_balance" />                       <!-- Compare both goals. -->
+                    </RadioGroup>                                                         <!-- End topic selection. -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/sleepRow"
+                        style="@style/AgentTarget"
+                        android:hint="@string/agent_sleep_label">                         <!-- Floating sleep unit label. -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sleepTarget"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:digits="0123456789.,"
+                            android:selectAllOnFocus="true"
+                            android:singleLine="true" />                                  <!-- Accept fractional hours. -->
+                    </com.google.android.material.textfield.TextInputLayout>              <!-- End sleep field. -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/exerciseRow"
+                        style="@style/AgentTarget"
+                        android:hint="@string/agent_exercise_label">                      <!-- Floating activity unit label. -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/exerciseTarget"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:selectAllOnFocus="true"
+                            android:singleLine="true" />                                  <!-- Whole exercise minutes. -->
+                    </com.google.android.material.textfield.TextInputLayout>              <!-- End activity field. -->
+                    <TextView
+                        style="@style/CaptionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/agent_temporary" />                         <!-- Explain temporary edits. -->
+
+                    <CheckBox
+                        android:id="@+id/allowSave"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="48dp"
+                        android:saveEnabled="false"
+                        android:text="@string/agent_save" />                              <!-- Consent starts unchecked on every visit. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/analyseButton"
+                        style="@style/PrimaryAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/agent_run"
+                        app:icon="@drawable/ic_spark"
+                        app:iconGravity="textStart" />                                    <!-- Start the review. -->
+                </LinearLayout>                                                           <!-- End form. -->
+            </com.google.android.material.card.MaterialCardView>                          <!-- End review inputs. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/resultPanel"
+                style="@style/AgentCard"
+                app:cardBackgroundColor="@color/primary_soft"
+                app:strokeWidth="0dp"
+                android:visibility="gone">                                                <!-- Give the latest result visual priority. -->
+                <LinearLayout style="@style/AgentColumn">                                 <!-- Keep result, steps and details together. -->
+                    <ProgressBar
+                        android:id="@+id/agentProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:indeterminate="true"
+                        android:visibility="gone" />                                      <!-- Activity indicator for the model. -->
+
+                    <TextView
+                        android:id="@+id/statusText"
+                        style="@style/AgentSection"
+                        android:textColor="@color/primary"
+                        android:accessibilityLiveRegion="polite" />                       <!-- Announce save state and errors. -->
+
+                    <TextView
+                        android:id="@+id/summaryText"
+                        style="@style/AgentBody"
+                        android:textIsSelectable="true" />                                <!-- Measured values and suggestion. -->
+
+                    <TextView
+                        android:id="@+id/stepsTitle"
+                        style="@style/AgentBody"
+                        android:layout_marginTop="16dp"
+                        android:textStyle="bold"
+                        android:text="@string/agent_tools" />                             <!-- Explain model actions. -->
+                    <TextView android:id="@+id/stepsText" style="@style/AgentBody" />     <!-- Ordered actions in plain language. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/detailsButton"
+                        style="@style/TextAction"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/agent_show" />                              <!-- Toggle the original tool trace. -->
+
+                    <TextView
+                        android:id="@+id/toolNames"
+                        style="@style/AgentBody"
+                        android:textSize="13sp"
+                        android:fontFamily="monospace"
+                        android:textIsSelectable="true"
+                        android:visibility="gone" />                                      <!-- Exact tool names and counts. -->
+                </LinearLayout>                                                           <!-- End review result body. -->
+            </com.google.android.material.card.MaterialCardView>                          <!-- End highlighted result. -->
+            <TextView
+                style="@style/AgentSection"
+                android:layout_marginTop="24dp"
+                android:text="@string/agent_history" />                                   <!-- Recent reviews heading. -->
+
+            <TextView
+                android:id="@+id/historyText"
+                style="@style/AgentBody"
+                android:textColor="@color/muted"
+                android:text="@string/agent_loading" />                                   <!-- Loading, empty and failed states. -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryHistory"
+                style="@style/TextAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/agent_retry"
+                android:visibility="gone" />                                              <!-- Read saved suggestions again. -->
+
+            <LinearLayout
+                android:id="@+id/historyRows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />                                         <!-- At most five compact history cards. -->
+        </LinearLayout>                                                                   <!-- End weekly review content. -->
+    </ScrollView>                                                                         <!-- End scrolling region. -->
+</LinearLayout>                                                                           <!-- End weekly review. -->

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>                                                    <!-- Author: ryan. -->
+<resources>                                                                               <!-- Labels for the personalised seven-day review. -->
+    <string name="agent_open">Analyse my wellness</string>                                <!-- Review entry point and heading. -->
+    <string name="agent_back">Back</string>                                               <!-- Return to the originating tab. -->
+    <string name="agent_intro">
+        Get a suggestion based on your last 7 days, including today. Only days you
+        logged count.
+    </string>                                                                             <!-- Define the time window. -->
+    <string name="agent_goal">What should I review?</string>                              <!-- Group the review choices. -->
+    <string name="agent_sleep">Sleep</string>                                             <!-- Sleep only. -->
+    <string name="agent_exercise">Exercise</string>                                       <!-- Activity only. -->
+    <string name="agent_balance">Both</string>                                            <!-- Combined review. -->
+    <string name="agent_sleep_label">Daily sleep target (hours)</string>                  <!-- Keep units visible when typing. -->
+    <string name="agent_exercise_label">Daily exercise target (minutes)</string>          <!-- Explain exercise units. -->
+    <string name="agent_temporary">Changes here apply to this review only.</string>       <!-- Daily goals remain unchanged. -->
+    <string name="agent_sleep_error">Enter 1 to 24 hours.</string>                        <!-- Match API validation. -->
+    <string name="agent_exercise_error">Enter 1 to 1,440 minutes.</string>                <!-- Bound the target to one day. -->
+    <string name="agent_save">Allow the AI to save this suggestion</string>               <!-- Explicit permission for one request. -->
+    <string name="agent_run">Analyse now</string>                                         <!-- Submit one review. -->
+    <string name="agent_running">Reviewing your records…</string>                         <!-- Pending network request. -->
+    <string name="agent_saved">Suggestion saved</string>                                  <!-- Server confirmed a save. -->
+    <string name="agent_unsaved">Review complete · Nothing saved</string>                 <!-- Completed without writing. -->
+    <string name="agent_tools">How the AI reviewed your data</string>                     <!-- Explain the recorded steps. -->
+    <string name="agent_show">Show tool names</string>                                    <!-- Reveal the original execution trace. -->
+    <string name="agent_hide">Hide tool names</string>                                    <!-- Collapse technical details. -->
+    <string name="agent_history">Recent saved suggestions</string>                        <!-- Up to five saved reviews. -->
+    <string name="agent_loading">Loading suggestions…</string>                            <!-- Opening the archive. -->
+    <string name="agent_empty">
+        No suggestions saved yet. You can allow saving for one review at a time.
+    </string>                                                                             <!-- Clarify consent. -->
+    <string name="agent_unavailable">Could not load saved suggestions.</string>           <!-- Recovery is available below. -->
+    <string name="agent_retry">Try loading again</string>                                 <!-- Retry reads without another analysis. -->
+    <string name="agent_check">
+        Review interrupted. Check your saved suggestions before trying again.
+    </string>                                                                             <!-- Avoid duplicate writes. -->
+    <string name="agent_failure">Could not finish the review. Please try again.</string>  <!-- Network failure. -->
+    <string name="agent_history_entry">%1$s  ·  %2$s</string>                             <!-- Goal name and local save time. -->
+    <string name="agent_step">%1$d.  %2$s</string>                                        <!-- Preserve model action order. -->
+    <string name="agent_checked_sleep">Checked sleep · %1$s</string>                      <!-- Include the logged day count. -->
+    <string name="agent_checked_exercise">Checked exercise · %1$s</string>                <!-- Include activity coverage. -->
+    <string name="agent_checked_previous">Checked your last suggestion</string>           <!-- Prior advice found. -->
+    <string name="agent_no_previous">Found no previous suggestion</string>                <!-- Prior advice absent. -->
+    <string name="agent_did_save">Saved the suggestion to your history</string>           <!-- Completed database write. -->
+    <string name="agent_finished">Finished without saving</string>                        <!-- No database change. -->
+    <string name="agent_other">Reviewed your records</string>                             <!-- General fallback for a future tool. -->
+    <style name="AgentGoal">                                                              <!-- Use the Material radio button defaults. -->
+        <item name="android:layout_width">0dp</item>                                      <!-- Distribute room by label length. -->
+        <item name="android:layout_height">wrap_content</item>                            <!-- Permit font scaling. -->
+        <item name="android:minHeight">48dp</item>                                        <!-- Maintain the touch target. -->
+        <item name="android:textColor">@color/ink</item>                                  <!-- Respect light and dark palettes. -->
+    </style>                                                                              <!-- End radio choices. -->
+    <style name="AgentSection" parent="SectionTitle">                                     <!-- Consistent review headings. -->
+        <item name="android:layout_width">match_parent</item>                             <!-- Keep text aligned. -->
+        <item name="android:layout_height">wrap_content</item>                            <!-- Allow wrapping. -->
+    </style>                                                                              <!-- End section title. -->
+    <style name="AgentBody" parent="BodyText">                                            <!-- Consistent body spacing. -->
+        <item name="android:layout_width">match_parent</item>                             <!-- Use card width. -->
+        <item name="android:layout_height">wrap_content</item>                            <!-- Fit model output. -->
+        <item name="android:layout_marginTop">8dp</item>                                  <!-- Separate text from headings. -->
+        <item name="android:lineSpacingExtra">3dp</item>                                  <!-- Keep long replies legible. -->
+    </style>                                                                              <!-- End body text. -->
+    <style name="AgentCard" parent="SurfaceCard">                                         <!-- Shared form, review and history cards. -->
+        <item name="android:layout_width">match_parent</item>                             <!-- Follow available screen width. -->
+        <item name="android:layout_height">wrap_content</item>                            <!-- Accommodate varying content. -->
+        <item name="android:layout_marginTop">12dp</item>                                 <!-- Space out adjacent cards. -->
+    </style>                                                                              <!-- End card. -->
+    <style name="AgentColumn">                                                            <!-- Vertical form and card content. -->
+        <item name="android:layout_width">match_parent</item>                             <!-- Occupy the parent width. -->
+        <item name="android:layout_height">wrap_content</item>                            <!-- Wrap dynamic content. -->
+        <item name="android:orientation">vertical</item>                                  <!-- Keep the reading order vertical. -->
+        <item name="android:padding">16dp</item>                                          <!-- Separate text from the card boundary. -->
+    </style>                                                                              <!-- End stack. -->
+    <style name="AgentTarget" parent="FieldBox">                                          <!-- Reuse app field styling. -->
+        <item name="android:layout_width">match_parent</item>                             <!-- Show the whole unit label. -->
+        <item name="android:layout_height">wrap_content</item>                            <!-- Leave room for errors. -->
+        <item name="android:layout_marginTop">8dp</item>                                  <!-- Separate consecutive inputs. -->
+    </style>                                                                              <!-- End target field. -->
+</resources>                                                                              <!-- End weekly review resources. -->

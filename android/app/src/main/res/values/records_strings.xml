@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>                                                                      <!-- Author: ryan -->
+<resources>                                                                                                 <!-- records text -->
+    <string name="records_title">Records</string>                                                           <!-- title -->
+    <string name="records_refresh">Refresh records</string>                                                 <!-- refresh -->
+    <string name="records_add">Add record</string>                                                          <!-- add -->
+    <string name="records_edit">Edit</string>                                                               <!-- edit -->
+    <string name="records_editing">Edit record</string>                                                     <!-- editing -->
+    <string name="records_edit_date">Edit %1$s for %2$s</string>                                            <!-- edit date -->
+    <string name="records_instruction">Log sleep, exercise or both. Leave untracked fields blank.</string>  <!-- instruction -->
+    <string name="records_totals">Same day? Exercise adds up. Only the longest sleep counts.</string>       <!-- Daily totals -->
+    <string name="records_correct">Clear sleep or both exercise fields to keep just one.</string>           <!-- Edit -->
+    <string name="records_check_save">Save unconfirmed. Check Records before trying again.</string>         <!-- Lost reply -->
+    <string name="records_date">Record date</string>                                                        <!-- date -->
+    <string name="records_sleep">Sleep (hours)</string>                                                     <!-- sleep -->
+    <string name="records_sleep_example">e.g. 7.5</string>                                                  <!-- sleep example -->
+    <string name="records_activity">Exercise activity</string>                                              <!-- activity -->
+    <string name="records_activity_example">e.g. Walking</string>                                           <!-- activity example -->
+    <string name="records_minutes">Duration (minutes)</string>                                              <!-- minutes -->
+    <string name="records_minutes_example">e.g. 30 or 0 for rest</string>                                   <!-- minutes example -->
+    <string name="records_rest">Rest</string>                                                               <!-- default name for zero minutes -->
+    <string name="records_missing">Add sleep hours or exercise before saving.</string>                      <!-- empty record -->
+    <string name="records_notes">Notes (optional)</string>                                                  <!-- notes -->
+    <string name="records_save">Save record</string>                                                        <!-- save -->
+    <string name="records_update">Save changes</string>                                                     <!-- update -->
+    <string name="records_cancel">Cancel</string>                                                           <!-- cancel -->
+    <string name="records_delete">Delete record</string>                                                    <!-- delete -->
+    <string name="records_delete_title">Delete this record?</string>                                        <!-- delete title -->
+    <string name="records_delete_warning">%1$s\n%2$s\n\nOther records will stay.</string>                   <!-- Show original values -->
+    <string name="records_loading">Loading records…</string>                                                <!-- loading -->
+    <string name="records_empty">No records yet. Add sleep or an activity to get started.</string>          <!-- empty -->
+    <string name="records_count">History · %1$d</string>                                                    <!-- count -->
+    <string name="records_sleep_value">%1$s h of sleep</string>                                             <!-- sleep value -->
+    <string name="records_exercise_value">%1$s · %2$d min</string>                                          <!-- exercise value -->
+    <string name="records_invalid_sleep">Enter 0 to 24 hours, for example 7.5.</string>                     <!-- invalid sleep -->
+    <string name="records_invalid_activity">Name the activity for these minutes.</string>                   <!-- invalid activity -->
+    <string name="records_invalid_minutes">Enter 0 to 1,440 minutes for this activity.</string>             <!-- invalid minutes -->
+    <string name="records_save_progress">Saving record…</string>                                            <!-- save progress -->
+    <string name="records_delete_progress">Deleting record…</string>                                        <!-- delete progress -->
+    <string name="records_saved">Record saved.</string>                                                     <!-- saved -->
+    <string name="records_removed">Record deleted.</string>                                                 <!-- removed -->
+    <string name="discard_title">Discard changes?</string>                                                  <!-- shared draft warning -->
+    <string name="discard_message">Your unsaved changes will be lost.</string>                              <!-- discard consequence -->
+    <string name="keep_editing">Keep editing</string>                                                       <!-- keep the draft -->
+    <string name="discard_changes">Discard</string>                                                         <!-- confirm discard -->
+</resources>                                                                                                <!-- End of records text -->

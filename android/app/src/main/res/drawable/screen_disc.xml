@@ -1,0 +1,3 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">  <!-- Author ryan. Circular icon background. -->
+    <solid android:color="@color/screen_soft" />                                         <!-- Use a light tint of the category colour. -->
+</shape>                                                                                 <!-- End disc. -->

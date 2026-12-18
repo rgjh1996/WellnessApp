@@ -1,0 +1,26 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">  <!-- Author ryan. Top-level destinations. -->
+    <item
+        android:id="@+id/tabHome"
+        android:title="@string/tab_home"
+        android:icon="@drawable/ic_home" />                        <!-- Open Home. -->
+
+    <item
+        android:id="@+id/tabRecords"
+        android:title="@string/tab_records"
+        android:icon="@drawable/ic_records" />                     <!-- Open Records. -->
+
+    <item
+        android:id="@+id/tabMeals"
+        android:title="@string/tab_meals"
+        android:icon="@drawable/ic_meals" />                       <!-- Open Meals. -->
+
+    <item
+        android:id="@+id/tabAssistant"
+        android:title="@string/tab_assistant"
+        android:icon="@drawable/ic_chat" />                        <!-- Open Assistant. -->
+
+    <item
+        android:id="@+id/tabMore"
+        android:title="@string/tab_more"
+        android:icon="@drawable/ic_more" />                        <!-- Open More. -->
+</menu>                                                            <!-- End destinations. -->

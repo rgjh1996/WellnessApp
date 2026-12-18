@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>                                        <!-- Author: ryan. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">                                              <!-- Keep the form reachable above a keyboard. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">                                            <!-- Centre a bounded form on wide displays. -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintWidth_max="440dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingTop="26dp"
+            android:paddingBottom="24dp">                                     <!-- Allow vertical scrolling on short screens. -->
+            <ImageView
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:src="@drawable/ic_wellness"
+                android:importantForAccessibility="no" />                     <!-- The brand name below describes the mark. -->
+
+            <TextView
+                android:id="@+id/titleText"
+                style="@style/PageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/login_brand"
+                android:textSize="32sp" />                                    <!-- Wellness wordmark. -->
+
+            <TextView
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/login_tagline"
+                android:textColor="@color/muted" />                           <!-- Introduce the app. -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp">                              <!-- Group credentials and the primary action. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">                                   <!-- Provide a consistent card inset. -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/login_welcome"
+                        android:textSize="21sp" />                            <!-- A short welcome. -->
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/usernameBox"
+                        style="@style/FieldBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="@string/login_username">                <!-- Keep the label when filled. -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/usernameText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:inputType="textNoSuggestions"
+                            android:autofillHints="username"
+                            android:maxLength="80"
+                            android:imeOptions="actionNext"
+                            android:singleLine="true" />                      <!-- Move to the password on Next. -->
+                    </com.google.android.material.textfield.TextInputLayout>  <!-- End username field. -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/passwordBox"
+                        style="@style/FieldBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:hint="@string/login_password"
+                        app:endIconMode="password_toggle">                    <!-- Let the user check the password. -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/passwordText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:inputType="textPassword"
+                            android:autofillHints="password"
+                            android:maxLength="200"
+                            android:imeOptions="actionGo"
+                            android:singleLine="true"
+                            android:saveEnabled="false" />                    <!-- Keep the password out of saved state. -->
+                    </com.google.android.material.textfield.TextInputLayout>  <!-- End password field. -->
+                    <TextView
+                        android:id="@+id/statusText"
+                        style="@style/BodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/danger"
+                        android:accessibilityLiveRegion="polite"
+                        android:visibility="gone" />                          <!-- Announce errors beside the submit action. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/loginButton"
+                        style="@style/PrimaryAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/login_submit" />                <!-- Log in with the entered credentials. -->
+                </LinearLayout>                                               <!-- End form content. -->
+            </com.google.android.material.card.MaterialCardView>              <!-- End sign-in card. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/connectionButton"
+                style="@style/TextAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                app:icon="@drawable/ic_settings"
+                app:iconGravity="textStart" />                                <!-- Offer the current connection as a secondary action. -->
+        </LinearLayout>                                                       <!-- End centred stack. -->
+    </androidx.constraintlayout.widget.ConstraintLayout>                      <!-- End responsive container. -->
+</ScrollView>                                                                 <!-- End login page. -->

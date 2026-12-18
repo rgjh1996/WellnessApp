@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>                                <!-- Author: ryan. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">                             <!-- Reserve the outside edges for insets. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/navigation"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp">                                    <!-- Leave navigation outside the padded page. -->
+        <LinearLayout
+            android:id="@+id/chatHeader"
+            style="@style/ChatColumn"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">                              <!-- Keep the review action beside the heading. -->
+            <TextView
+                style="@style/PageTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chat_title" />                  <!-- Current destination. -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/agentButton"
+                style="@style/TextAction"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:paddingStart="8dp"
+                android:paddingEnd="0dp"
+                app:icon="@drawable/ic_spark"
+                app:iconGravity="textStart"
+                android:gravity="end|center_vertical"
+                android:text="@string/agent_open" />                  <!-- Open the personalised weekly review. -->
+        </LinearLayout>                                               <!-- End chat header. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">                                <!-- Give all flexible height to messages. -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/messageList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="8dp"
+                android:clipToPadding="false"
+                android:scrollbars="vertical" />                      <!-- Conversation in reading order. -->
+
+            <ScrollView
+                android:id="@+id/starters"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">                            <!-- Scroll starter questions on short phones. -->
+                <LinearLayout
+                    style="@style/ChatColumn"
+                    android:gravity="center_vertical"
+                    android:paddingBottom="16dp">                     <!-- Centre the first-use invitation. -->
+                    <ImageView
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:layout_marginBottom="16dp"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_spark"
+                        android:background="@drawable/sleep_disc"
+                        app:tint="@color/sleep"
+                        android:importantForAccessibility="no" />     <!-- Identify the Assistant greeting. -->
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chat_intro" />          <!-- Welcome the first question. -->
+
+                    <TextView
+                        style="@style/BodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/muted"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/chat_prompt" />         <!-- Describe what a tap does. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/sleepStarter"
+                        style="@style/ChatStarter"
+                        android:text="@string/chat_sleep"
+                        app:icon="@drawable/ic_sleep"
+                        app:iconTint="@color/sleep" />                <!-- Sleep prompt. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/exerciseStarter"
+                        style="@style/ChatStarter"
+                        android:text="@string/chat_exercise"
+                        app:icon="@drawable/ic_exercise"
+                        app:iconTint="@color/exercise" />             <!-- Movement prompt. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/routineStarter"
+                        style="@style/ChatStarter"
+                        android:text="@string/chat_routine"
+                        app:icon="@drawable/ic_spark"
+                        app:iconTint="@color/nutrition" />            <!-- Habit prompt. -->
+                </LinearLayout>                                       <!-- End starter content. -->
+            </ScrollView>                                             <!-- End first-use state. -->
+        </FrameLayout>                                                <!-- End scrolling area. -->
+        <LinearLayout
+            style="@style/ChatColumn"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp">                           <!-- Keep progress and retry feedback near input. -->
+            <ProgressBar
+                android:id="@+id/chatProgress"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp" />                     <!-- Pending network operation. -->
+
+            <TextView
+                android:id="@+id/statusText"
+                style="@style/CaptionText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/chat_loading" />                <!-- Announce network feedback. -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryButton"
+                style="@style/TextAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chat_again"
+                android:visibility="gone" />                          <!-- Reload failed history only. -->
+        </LinearLayout>                                               <!-- End feedback row. -->
+        <LinearLayout
+            android:id="@+id/composer"
+            style="@style/ChatColumn"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="6dp"
+            android:paddingBottom="12dp">                             <!-- Keep the composer above navigation. -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/questionBox"
+                style="@style/FieldBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/chat_hint">                     <!-- Floating label persists while editing. -->
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/questionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:maxLength="2000"
+                    android:maxLines="3" />                           <!-- Match the server question limit. -->
+            </com.google.android.material.textfield.TextInputLayout>  <!-- End draft. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sendButton"
+                style="@style/PrimaryAction"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/chat_send"
+                android:padding="0dp"
+                app:icon="@drawable/ic_send"
+                app:iconGravity="textStart"
+                app:iconSize="24dp"
+                app:iconPadding="0dp"
+                app:cornerRadius="26dp" />                            <!-- Accessible send action. -->
+        </LinearLayout>                                               <!-- End pinned composer. -->
+    </LinearLayout>                                                   <!-- End chat content. -->
+    <include
+        android:id="@+id/navigation"
+        layout="@layout/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />            <!-- Shared tab navigation. -->
+</androidx.constraintlayout.widget.ConstraintLayout>                  <!-- End assistant screen. -->

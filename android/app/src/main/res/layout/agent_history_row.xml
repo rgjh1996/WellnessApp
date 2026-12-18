@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>                <!-- Author: ryan. -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/AgentCard">                         <!-- One recent saved suggestion. -->
+    <LinearLayout style="@style/AgentColumn">         <!-- Separate metadata from recommendation text. -->
+        <TextView
+            android:id="@+id/historyLabel"
+            style="@style/CaptionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="@color/primary" />     <!-- Goal and local time. -->
+
+        <TextView
+            android:id="@+id/historySummary"
+            style="@style/AgentBody"
+            android:textIsSelectable="true" />        <!-- Earlier analysis and advice. -->
+    </LinearLayout>                                   <!-- End suggestion body. -->
+</com.google.android.material.card.MaterialCardView>  <!-- End saved suggestion. -->

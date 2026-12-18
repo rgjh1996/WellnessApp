@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>                                            <!-- Android manifest. -->
+<manifest
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">                   <!-- Declare Android namespace. -->
+    <uses-permission android:name="android.permission.INTERNET" />                <!-- Permit backend calls as taught in Permissions. -->
+
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />                                    <!-- The user grants access separately in Settings. -->
+
+    <application
+        android:name=".WellnessApp"
+        android:icon="@drawable/ic_wellness"
+        android:theme="@style/WellnessTheme"
+        android:label="Wellness CA"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config">             <!-- Exclude private data from backups and device transfer. -->
+        <activity android:name=".HomeActivity" android:exported="false" />        <!-- Start here after sign-in. -->
+
+        <activity
+            android:name=".MoreActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />                                           <!-- Personalise goals, appearance and connection. -->
+
+        <activity
+            android:name=".ConnectionActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />                                           <!-- Check the PC connection before login. -->
+
+        <activity
+            android:name=".MealsActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />                                           <!-- Meal photo and weekly log. -->
+        <activity android:name=".ScreenTimeActivity" android:exported="false" />  <!-- Device history stays on this phone. -->
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.mealphotos"
+            android:exported="false"
+            android:grantUriPermissions="true">                                   <!-- Share one temporary photo with the camera. -->
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/meal_photo_paths" />                       <!-- Limit access to the camera cache. -->
+        </provider>                                                               <!-- End private provider. -->
+        <activity
+            android:name=".AgentActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />                                           <!-- Review wellness goals after login. -->
+
+        <activity
+            android:name=".ChatActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />                                           <!-- Private chatbot screen. -->
+
+        <activity
+            android:name=".RecordsActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />                                           <!-- Private wellness screen. -->
+
+        <activity
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">                                              <!-- Launcher login screen. -->
+            <intent-filter>                                                       <!-- Register launcher intent. -->
+                <action android:name="android.intent.action.MAIN" />              <!-- Main entry point. -->
+                <category android:name="android.intent.category.LAUNCHER" />      <!-- Show app in launcher. -->
+            </intent-filter>                                                      <!-- End launcher filter. -->
+        </activity>                                                               <!-- End login activity. -->
+    </application>                                                                <!-- End application. -->
+</manifest>                                                                       <!-- End manifest. -->

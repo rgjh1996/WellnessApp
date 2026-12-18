@@ -1,0 +1,416 @@
+WELLNESS CA    |    ryan    |    SA4108
+
+FIRST TIME ON WINDOWS  |  START HERE
+1. Extract ALL of WellnessCA.zip to a short, writable location on your PC.
+   Open the WellnessCA folder. Double-click Setup.cmd. Keep internet access on.
+2. Press Enter for everything, B for basic use without AI downloads, or C to
+   inspect this PC without installing. Review any licence or Windows prompts.
+   The first run can download several GB. Leave the window open.
+3. Look for OK next to each selected check. See requirements.txt for the
+   dependency list. Fix any CHECK items and rerun Setup.cmd. Setup checks the
+   API briefly. The next step starts the server for the app.
+4. When asked, choose Y to display the initial demo password in private.
+   It is also in DEMO_PASSWORD inside .env.local. Keep that file private.
+5. Follow the USB steps below. Choose Y to install on a connected phone now,
+   or open Run-USB.cmd later. For the emulator, use the Android Studio steps.
+   Once the API is running, sign in as student1 or student2. Keep the PC
+   awake and the API terminal open while using Wellness CA.
+
+UPDATING AN EXISTING INSTALLATION
+  Stop the running API with Ctrl+C. Keep this PC's .env.local in the project
+  folder and keep the existing MySQL database. Update the backend and Android
+  app together. Run Setup.cmd, then install the updated APK or run the updated
+  app from Android Studio. Sign in with the account's original password.
+
+  On startup the API checks the Records table and allows SleepHours, Activity
+  and ExerciseMinutes to be empty (SQL NULL). The upgrade preserves old rows,
+  including zeros. If you used zero as a placeholder, edit that row and clear
+  only the fields you did not measure. Genuine zeros still count.
+
+  Setup provides the necessary MySQL permissions. For a custom database, the
+  application user needs permission to create missing tables and to run
+  ALTER TABLE on Records during the upgrade. If startup reports a permission
+  error, ask your database administrator to allow the upgrade and try again.
+
+ANDROID PHONES  |  USB OR WI-FI
+Designed for recent Android phones across brands, including Android 12 onward.
+The app installs from Android 7 (API 24). Screen time needs Android 9 (API 28)
+and Usage access. Menu names and available usage history vary by manufacturer.
+The system camera and image picker work without a Google account. If either
+is unavailable, use the other option or enter a meal manually.
+
+This APK uses your PC for the .NET API, MySQL and Ollama. Keep the computer
+awake. Screen time and personal goal settings stay on the device.
+The launcher starts managed MySQL and local Ollama when available. Start
+external services yourself. Choose ONE route from the WellnessCA folder.
+Stop a previous backend before starting a different one.
+
+USB (recommended for a live demonstration)
+  1. On the phone enable Developer options and USB debugging. Connect a data
+     cable, unlock the phone and approve the debugging prompt for your PC.
+  2. Double-click Run-USB.cmd. It finds the authorised phone, starts the API
+     if needed, forwards the USB port, installs the APK and opens Wellness CA.
+     Leave the API window open. No IP address is needed.
+     In VS Code, the equivalent is Terminal > Run Task >
+     Install and connect USB phone.
+  3. USB is the phone default. Use Connection > Phone via USB > Test and save
+     to check the link. Sign in with student1 or student2.
+  4. After reconnecting, run Run-USB.cmd again. To keep your own installed
+     Android Studio build, use the following command to restore forwarding
+     without reinstalling the bundled APK.
+       powershell.exe -File .\Connect-Phone.ps1 -StartBackend
+  5. To change code, open android in Android Studio. Select your phone and app,
+     then press Run. USB forwarding remains active while connected.
+     If adb cannot see the phone, check the data cable, debugging prompt and
+     USB driver from the phone manufacturer. Device policies may restrict
+     debugging or installation.
+
+WI-FI (install the APK on the phone without a USB cable)
+  1. Install WellnessCA.apk on the phone. Both devices must be on the same
+     trusted network. Double-click Run-WiFi.cmd instead of starting F5.
+     The equivalent terminal command is
+       powershell.exe -NoProfile -File .\Start-PhoneWifi.ps1
+     Or choose Terminal > Run Task > Run phone Wi-Fi backend.
+  2. In the app tap Connection > Phone via Wi-Fi. Enter only the PC IPv4
+     address the script prints. Tap Test and save. No port or URL is needed.
+     If the address changes, repeat this step. A successful switch clears the
+     local sign-in. Use Log out first to revoke your previous server session.
+  3. If the phone cannot connect, check Windows Firewall and router isolation.
+     Only the API needs inbound TCP 5212 on your trusted private LAN. Do not
+     expose MySQL or Ollama. Use USB on public or isolated networks.
+  4. The supplied APK trusts the public certificate of the original PC for
+     Wi-Fi. No certificate installation on the phone is required. On another
+     PC, run Start-PhoneWifi.ps1 -PrepareOnly BEFORE rebuilding the APK, then
+     install that new build. Never share the private wellness.pfx file stored
+     in %LOCALAPPDATA%\WellnessCA. The certificate is valid for three years.
+     Use your own build for Wi-Fi if you change computers or keys.
+
+CONNECTION TEST
+  Test and save checks GET /api/health before changing the saved connection.
+  After sign-in, open More > PC connection to change or check the host.
+  The APK is a signed debug build for this project. To rebuild from source, use
+  Android Studio > Run app or .\gradlew.bat :app:assembleDebug inside android.
+  The result is android/app/build/outputs/apk/debug/app-debug.apk. If replacing
+  the bundled APK, use the same signing key for an in-place update.
+
+ANDROID STUDIO EMULATOR
+1. Run Setup.cmd first. For a custom MySQL installation, start the server
+   configured in .env.local. Keep Ollama running for chat, the wellness review
+   and photo estimates. Manual records and meals work without the AI models.
+2. Open the WellnessCA folder in VS Code. Choose Terminal > Run Task >
+   Run backend. Wait for "Now listening" on port 5211. Leave it running.
+   Use F5 for debugging only, after stopping any other copy of the API.
+3. Open WellnessCA/android in Android Studio. Select the app configuration and
+   an Android 9+ emulator, then click Run. The emulator reaches the Windows API
+   at http://10.0.2.2:5211/. Swagger is at http://127.0.0.1:5211/swagger.
+4. On the sign-in screen, choose Connection > Android Studio emulator >
+   Test and save. Sign in as student1 or student2 with the demo password.
+   Each account has its own records, meals, chats and saved suggestions.
+
+WHAT TO TRY
+
+Records  |  Log sleep and exercise separately or together
+  Tap Home > Log record or Records > Add record. The date starts at today.
+  Tap the date to enter an earlier day. Fill in just what you know, then
+  tap Save record. You can add another entry for the same date later.
+
+  Morning      Enter 7.5 sleep hours. Leave both exercise fields blank.
+  Lunchtime    Add a new record for Walking, 20 minutes. Leave sleep blank.
+  Evening      Add Cycling, 10 minutes. Home now shows 7.5 hours and 30 min.
+  All at once  If you know both values, enter sleep, activity and minutes
+               in one record. Enter each workout once.
+
+  Blank means untracked. A zero is a real reading. For a rest day, enter 0
+  minutes and leave the activity blank. The app supplies Rest. Enter 0 sleep
+  hours only if you actually recorded no sleep.
+
+  Sleep accepts 0 to 24 hours, including 7.5 or 7,5. Exercise accepts whole
+  minutes from 0 to 1,440. An activity needs a duration and positive minutes
+  need an activity name (up to 100 characters). Notes are optional, up to
+  500 characters. You cannot save notes alone or select a future date.
+
+Records  |  Correct or remove an entry
+  Tap the row or its edit icon. Correct sleep on the original row and tap
+  Save changes. Home uses the highest sleep value for that date, so a second
+  entry with fewer hours would leave the higher value in place.
+
+  To keep just the exercise in a combined record, clear sleep. To keep just
+  the sleep, clear both exercise fields. Save changes. To remove the whole
+  row including notes, tap Delete record. Check the saved date, readings
+  and notes in the prompt before confirming. Other entries on that date
+  remain. Home and new reviews exclude the deleted row. Previously saved
+  suggestions stay in history.
+
+  The list reloads after a save or deletion. If the connection drops while
+  saving, check the list before entering anything again. The server may
+  already have saved the entry. This also applies to the selected meal week.
+
+Home  |  Read the seven-day chart
+  Tap a card to switch between sleep, exercise, calories and screen time.
+  Home covers today and the previous six dates on your phone. A dash means
+  no reading. Sleep and exercise show progress towards your saved goals
+  when you have logged a value. The latest saved suggestion appears here.
+
+  Each chart counts only dates with a reading for that measure. Zero counts.
+  Sleep takes the highest value per day. Exercise and saved meal calories
+  each add up across the day. For example, add 6.5 hours of sleep yesterday
+  to the morning, lunch and evening entries above. With no other entries,
+  sleep averages 7 hours across two days. Exercise averages 30 minutes over
+  one day. Logging 0 minutes yesterday would change that average to 15.
+
+  "Unavailable" means the data could not load. Tap refresh. For a network
+  problem, use Check PC connection when shown and verify the API is running.
+  Tap Set up on the screen time card to grant usage access.
+
+Meals
+  Tap Add meal. Enter a meal and portion plus 1 to 10,000 kcal, or choose
+  Gallery or Camera. On an emulator, try a meal photo in Pictures. The
+  virtual camera usually shows a simulated scene.
+  Tap Estimate calories to send a resized JPEG to the local API and Ollama.
+  If you already typed details, choose Keep mine or Use estimate. The
+  second choice replaces both the name and calories.
+  Check the portion and calories. A photo cannot show exact weight, oil or
+  hidden ingredients. Edit the estimate, choose the date and tap Save meal.
+  The estimate alone creates no entry. MySQL stores only the meal details.
+  Meals groups saved entries by day and Monday-to-Sunday week. The arrows
+  change weeks. An empty week shows no calorie total. To correct a saved
+  meal, tap its bin icon, confirm deletion and enter the corrected meal.
+
+Assistant
+  Choose a starter or type your own question. Tap Send question. Wait for
+  the reply or choose Keep waiting if prompted. Reopen Assistant to see
+  saved replies and local times.
+  If the connection drops while sending, tap Check history. This reloads
+  the conversation without sending again. A new matching reply clears the
+  draft. If the question remains, check the conversation before resending.
+  Analyse my wellness opens the same weekly review as on Home.
+
+More
+  Daily goals start at 8 hours of sleep and 30 minutes of exercise. Set
+  targets of 1 to 24 hours and 1 to 1,440 minutes, then tap Save goals.
+  These defaults for Home and AI reviews stay on this device per username.
+  Changes inside a review apply only to that run. Appearance is device-wide.
+  Choose System, Light or Dark. Use PC connection to test the network.
+  Log out revokes the current session. If the API is unreachable, choose
+  Stay signed in or Log out here. Local logout removes the phone's token.
+  The server session may remain valid until expiry.
+
+Unsaved changes
+  If you press Back or switch tabs with a changed record, meal details or
+  photo, an unsent question or edited goals, choose Keep editing to stay or
+  Discard to leave. Cancel in a record or meal editor also checks for edits.
+  The app also checks before replacing a typed question with a starter or
+  logging out with unsaved goals.
+
+More > Screen time
+  On Android 9 or later, tap Open usage access, select Wellness CA, enable
+  access and go back. You can turn it off again in Android Settings.
+  The reading uses device-wide interactive screen events, including the lock
+  screen. It does not identify individual users or measure attention. Events
+  stay on the device. The app does not read calls, messages or browsing history.
+  Android may retain fewer than seven days. "No reading" means there is no
+  usable interval. On a fresh emulator turn the screen off, unlock and refresh.
+
+MANUAL SETUP FOR DEVELOPERS  |  SKIP IF SETUP.CMD SUCCEEDED
+Install .NET 10 SDK and MySQL 8. Add Ollama for AI features. To rebuild the
+Android app, add Android Studio with SDK 37.
+This build uses Android Gradle Plugin 9.5.3 and the Gradle 9.6.0 wrapper.
+The Gradle project uses JetBrains Java 25. Install the Microsoft C# extension
+for VS Code debugging. Extract the ZIP before opening either project.
+1. Edit the placeholder password in database/create-database.sql. Run the SQL
+   with a MySQL administrator account to create the database and application user.
+2. Copy .env.example to .env.local in the solution root. Set MySQL credentials,
+   the actual port and DEMO_PASSWORD (at least eight characters). Keep it private.
+3. Run these commands once with Ollama running.
+     ollama pull llama3.2:3b-instruct-q4_K_M
+     ollama pull qwen3-vl:2b-instruct
+   OLLAMA_MODEL controls chat. OLLAMA_VISION_MODEL selects the vision model.
+4. Follow the VS Code and Android Studio steps above. Android Studio recreates
+   local.properties. The app uses HTTP for local emulator development.
+5. Program.cs creates six tables on a new database. On an existing one it
+   calls WellnessDbContext.EnsureOptionalRecordFieldsAsync to upgrade Records
+   and adds Meals and Recommendations if absent. DEMO_PASSWORD seeds only
+   missing accounts. Changing it does not reset existing passwords.
+
+HOW THE EXTENSIONS FIT
+MealsActivity -> MealPhoto -> MealRepository -> MealApiService
+  MealsController sends only the estimate request to MealPhotoService.
+  POST /api/meals/estimate validates a bounded JPEG and returns editable JSON.
+  POST /api/meals stores the date, meal name, calories and authenticated owner.
+  GET /api/meals?from=yyyy-MM-dd reads seven calendar days for that account.
+  DELETE /api/meals/{id} removes only the signed-in user's selected meal.
+ScreenTimeActivity -> UsageReport -> UsageStatsManager -> ScreenTimeLog
+  Screen intervals are split at local midnights. Reboot gaps are discarded.
+  Run .\gradlew.bat :app:testDebugUnitTest from android to test the calculation.
+ChatActivity -> ChatRepository -> ChatApiService -> ChatController -> ChatService
+  The wellness prompt and current question go to Ollama. MySQL stores successful
+  exchanges. Chat history is displayed separately from the model input.
+
+JWT LOGIN AND LOGOUT
+  Wi-Fi uses HTTPS. USB and emulator modes use local HTTP.
+
+  AuthController delegates password checks to AuthService.LoginAsync.
+  SessionService.GenerateTokenAsync issues an eight-hour signed HS256 JWT.
+  Retrofit sends the JWT in the Authorization header on protected routes.
+  JwtAuthentication.cs verifies the signature, algorithm, issuer,
+  audience and lifetime before checking the token hash and owner in MySQL.
+  Login and health are public. All other API actions require a valid session.
+  A successful logout removes just that login. Only the PC holds the signing
+  key. The JWT contains an account ID, never the password or records.
+
+  The backend generates a 32-byte key on first use and reuses it after restart.
+  Keep %LOCALAPPDATA%\WellnessCA\jwt.key private. A server can instead supply
+  JWT_SIGNING_KEY as a Base64 value containing at least 32 random bytes.
+  Replacing the key signs everyone out. The APK and ZIP contain no private key.
+
+ANALYSE MY WELLNESS    |    THE AGENT
+  From Home or Assistant, tap Analyse my wellness. Choose Sleep, Exercise or
+  Both, check your targets and tap Analyse now. "Allow the AI to save this
+  suggestion" starts unchecked and resets after each run. The screen shows
+  up to five recent saved suggestions. If the connection drops, check that
+  history before rerunning the review.
+
+  The review uses today and the previous six dates on the PC. Keep the phone
+  and PC dates aligned. As on Home, it takes the highest sleep reading and
+  sums exercise minutes per date, then averages each measure over its own
+  logged days. Blank fields are skipped. A recorded zero counts.
+
+  Try Both with only sleep recorded. The review identifies missing exercise.
+  If sleep meets the target, it asks you to log the missing measure and saves
+  nothing. If sleep falls short, it can suggest a sleep tip. Saving still
+  needs your permission and the model must choose to save. No readings
+  means no saved suggestion.
+
+  AgentActivity -> AgentRepository -> AgentApiService -> AgentController
+  POST /api/agent/analyse starts one review.
+  WellnessAgent.cs sends the goal, measured facts and permitted choices to
+  Ollama. The model chooses one tool per turn via a structured JSON reply.
+  The API validates that choice, runs it and passes the result into the next
+  decision. How the AI reviewed your data describes up to four steps.
+  Tap Show tool names to see the underlying functions and their results.
+
+  WellnessTools.cs binds each tool to the account identified by the JWT.
+    GetSleepHistory           reads daily sleep for the selected week.
+    GetExerciseHistory        reads daily exercise over the same dates.
+    GetPreviousSuggestion     optionally checks the last tip for this goal.
+    SaveRecommendation        saves measured results and one selected tip.
+  Finish ends a review without writing. Only a measured shortfall plus user
+  permission can enable saving. The login is checked again before a write.
+  Recommendations are limited to general wellness tips. The model receives
+  no record notes or passwords and cannot change goals or create reminders.
+  GET /api/agent/recommendations reads only the signed-in user's saved advice.
+  The agent uses the existing Ollama chat model. No separate AI server is needed.
+
+READING THE CODE ALONGSIDE THE LECTURER'S EXAMPLES
+  In Android Studio, open app > kotlin+java > sg.edu.nus.iss.wellness.
+  The activities use View Binding, click listeners and lifecycleScope.
+  Open the data package for the three parts of the December walkthrough.
+    model        One Kotlin data class per file, such as RecordRequest.kt.
+    network      RetrofitClient.kt, apiCall and five Retrofit interfaces.
+    repository   One repository per feature. Each call returns Result<T>.
+
+  MainActivity opens HomeActivity after login. BaseActivity connects the
+  five tabs in bottom_navigation.xml using explicit intents. HomeActivity
+  reads RecordRepository, MealRepository and AgentRepository in parallel.
+  UsageReport supplies device readings. DaySummary.week calculates the
+  daily totals. WeekChartView draws them. MoreActivity saves DailyGoals.
+  The app reads the chosen colour palette from values or values-night.
+  ChatActivity passes conversation rows to ChatAdapter for the two bubbles.
+  BaseActivity.leaveScreen lets each tab check unsaved work before leaving.
+
+  Follow one save from the app to MySQL.
+    1. RecordsActivity.save validates the form and creates RecordRequest.
+       Unmeasured values are nullable. Zero is passed as a number.
+    2. RecordRepository.createRecord calls RecordApiService.createRecord.
+    3. Retrofit posts JSON to /api/records with the signed-in user's JWT.
+    4. RecordsController.Create checks RecordService.IsValid and gets the
+       owner from the validated token.
+    5. RecordService.CreateAsync calls CopyDetails and saves the row through
+       WellnessDbContext. Missing readings stay NULL in MySQL.
+    6. RecordResponse.From returns the saved fields. RecordsActivity.refresh
+       reloads the list and RecordAdapter hides unmeasured fields.
+
+  Editing sends PUT /api/records/{id} with the entire revised record. Omitting
+  a measurement clears it. DELETE on that route sets Deleted to true. The
+  queries in RecordService and WellnessTools exclude those rows.
+
+  To trace login, start at MainActivity.login, then follow AuthRepository,
+  AuthApiService, AuthController, AuthService and SessionService. A bad
+  password stays on the sign-in screen. An expired JWT requires a new login.
+
+  The mobile client takes a host setting instead of a fixed BuildConfig URL
+  so that the same APK works on an emulator, USB phone or paired Wi-Fi phone.
+  The course example for gallery uploads is adapted to use a resized JPEG
+  for calorie estimates. The service does not create a permanent photo album.
+  The lecturer's Java service pattern is implemented in C# with ASP.NET Core
+  and EF Core. The app keeps the CA's MySQL storage and local Ollama models.
+
+HOW TO CHECK THIS BUILD
+
+Android code
+  From the android folder, run the following in PowerShell.
+    .\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+  The unit tests cover separate and combined readings, missing values and
+  zeros, daily totals, date boundaries, screen time and numeric input.
+
+API and MySQL
+  These checks write test data. Use a separate project copy with .env.local
+  pointing to a fresh disposable MySQL database. Stop your usual backend.
+  Open the test copy in VS Code and choose Terminal > Run Task > Run backend.
+  Confirm the API uses that database and both student accounts are new.
+  The script calls 127.0.0.1 port 5211 by default. It reads DEMO_PASSWORD
+  from the environment or the test copy's .env.local.
+
+  From the test copy's WellnessCA folder, choose one command using Python 3.
+    python tests/check_features.py --records
+    python tests/check_features.py --demo
+
+  --records checks login, JWT claims and logout, invalid entries, individual
+  and combined records, edits, zeros, deletion and account isolation.
+  --demo includes those checks and needs the Ollama chat model. It also
+  checks missing readings, independent averages, multiple activities on one
+  date, permission to save and a saved suggestion. One suggestion remains
+  after a successful run. Use a fresh database for the next run.
+
+Phone or emulator
+  1. Use the example under Records. Verify both totals, then edit sleep and
+     delete just the cycling row. The walk should still show 20 minutes.
+  2. Try a note alone, an activity without minutes and minutes without an
+     activity. Positive minutes need a name. Zero allows Rest.
+  3. Type a meal, press Back and choose Keep editing. Save it and check Home.
+     Try a photo estimate, a chat and a review if AI is installed.
+  4. Edit a goal or start a question and switch tabs. Check the discard prompt.
+     Open screen time and grant usage access if you want to check the reading.
+  5. Log out, switch accounts and verify the test entries stay private to the
+     first account. Return to that account to remove your test entries.
+  On a real handset, also check USB reconnection, the camera and your own
+  Wi-Fi setup. Emulator results alone cannot verify those conditions.
+
+COURSE REFERENCES
+https://github.com/darryl1975/AndroidWalkthrough20261204  (8bcaeb6)
+  SimpleFormActivity and SharedPreferenceActivity informed binding and storage.
+https://github.com/darryl1975/AndroidWalkthrough20261210  (de9129c)
+  RecordsActivity adapts the MainMenuActivity form and display pattern.
+  ListViewDemoActivity shows how to prepare the list, adapter and row click.
+https://github.com/darryl1975/AndroidWalkthrough20261214  (70cde3e)
+  Compare RetrofitClient, UserApiService and UserRepository with the same
+  RetrofitClient pattern, RecordApiService and RecordRepository here.
+https://github.com/darryl1975/SA63_PracticeDemo  (c8266f4)
+  AddPhotoActivity shows the PickVisualMedia launcher used in MealsActivity.
+  The app also handles camera capture and a fallback picker.
+https://github.com/darryl1975/APIwalkthrough20261214  (e0e4fca)
+  UserController -> UserService -> UserResponse.from corresponds to
+  RecordsController -> RecordService -> RecordResponse.From.
+  UserPhotoController delegates to a service. Here the controller runs in .NET
+  and receives one resized JPEG as Base64 JSON for Ollama. The owner comes from
+  the session. The sample's persistent photo gallery is unnecessary for estimates.
+https://github.com/darryl1975/Android-Backend  (97ff309)
+  TodoApi and ToDoApp informed EF Core, async CRUD, Retrofit and emulator routing.
+YK prompt engineering examples informed the system prompt and structured JSON.
+YK 4 JWT / 5 secure-api shows LoginController, AuthService and JwtService.
+Here AuthController calls AuthService. SessionService signs each token and
+keeps a revocable session. JwtBearer middleware handles validation.
+https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication
+https://docs.ollama.com/capabilities/structured-outputs
+Android course topics include View Binding, explicit Intents, permission checks,
+collections and background work. The screen event calculation is an extension.

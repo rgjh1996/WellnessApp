@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>                                      <!-- Author: ryan -->
+<resources>                                                                 <!-- meals text -->
+    <string name="meals_title">Meals</string>                               <!-- title -->
+    <string name="meals_refresh">Refresh meals</string>                     <!-- refresh -->
+    <string name="meals_add">Add meal</string>                              <!-- add -->
+    <string name="meals_previous">Previous week</string>                    <!-- previous -->
+    <string name="meals_next">Next week</string>                            <!-- next -->
+    <string name="meals_caption">Logged this week</string>                  <!-- caption -->
+    <string name="meals_daily">Daily log</string>                           <!-- daily -->
+    <string name="meals_week">%1$s – %2$s</string>                          <!-- week -->
+    <string name="meals_kcal">%1$,d %2$s</string>                           <!-- kcal -->
+    <string name="meals_none">—</string>                                    <!-- none -->
+    <string name="meals_empty">
+        No meals logged this week. Add a meal to see daily totals.
+    </string>                                                               <!-- empty -->
+    <string name="meals_instruction">
+        Enter the details below or use a photo for an estimate. Check the portion and
+        calories before saving.
+    </string>                                                               <!-- instruction -->
+    <string name="meals_camera">Camera</string>                             <!-- camera -->
+    <string name="meals_pick">Gallery</string>                              <!-- pick -->
+    <string name="meals_preview">Selected meal photo</string>               <!-- preview -->
+    <string name="meals_consent">
+        Estimate sends this photo to the local AI for a suggestion. Only the
+        meal details are saved.
+    </string>                                                               <!-- consent -->
+    <string name="meals_estimate">Estimate calories</string>                <!-- estimate -->
+    <string name="meals_remove">Remove photo</string>                       <!-- remove -->
+    <string name="meals_date">Meal date</string>                            <!-- date -->
+    <string name="meals_name">Meal and portion</string>                     <!-- name -->
+    <string name="meals_calories">Calories (kcal)</string>                  <!-- calories -->
+    <string name="meals_example">e.g. 1 bowl of chicken rice</string>       <!-- example -->
+    <string name="meals_save">Save meal</string>                            <!-- save -->
+    <string name="meals_cancel">Cancel</string>                             <!-- cancel -->
+    <string name="meals_delete">Delete meal</string>                        <!-- delete -->
+    <string name="meals_delete_title">Delete this meal?</string>            <!-- delete title -->
+    <string name="meals_delete_description">Delete %1$s</string>            <!-- delete description -->
+    <string name="meals_delete_warning">
+        %1$s from %2$s will be permanently removed.
+    </string>                                                               <!-- delete warning -->
+    <string name="meals_camera_restricted">
+        Camera access is restricted. Choose a photo or enter a meal.
+    </string>                                                               <!-- camera restricted -->
+    <string name="meals_camera_failed">
+        Camera unavailable. Choose a photo or enter a meal.
+    </string>                                                               <!-- camera failed -->
+    <string name="meals_gallery_restricted">
+        Photo access is restricted. Take a photo or enter a meal.
+    </string>                                                               <!-- gallery restricted -->
+    <string name="meals_gallery_failed">
+        No photo picker available. Take a photo or enter a meal.
+    </string>                                                               <!-- gallery failed -->
+    <string name="meals_gallery_source">
+        Choose a photo from Files or your gallery.
+    </string>                                                               <!-- gallery source -->
+    <string name="meals_gallery_expired">
+        Photo access expired. Choose the photo again.
+    </string>                                                               <!-- gallery expired -->
+    <string name="meals_photo_failed">
+        Could not read this photo. Try another image.
+    </string>                                                               <!-- photo failed -->
+    <string name="meals_photo_loading">Loading photo…</string>              <!-- photo loading -->
+    <string name="meals_estimating">Estimating calories…</string>           <!-- estimating -->
+    <string name="meals_replace_title">
+        Replace your meal details?
+    </string>                                                               <!-- confirm replacement -->
+    <string name="meals_suggestion">%1$s\n%2$s</string>                     <!-- portion and energy -->
+    <string name="meals_keep">Keep mine</string>                            <!-- retain draft -->
+    <string name="meals_use">Use estimate</string>                          <!-- apply suggestion -->
+    <string name="meals_review">
+        Estimate ready. Check and adjust the details below before saving.
+    </string>                                                               <!-- review -->
+    <string name="meals_invalid_name">Enter the meal and portion.</string>  <!-- invalid name -->
+    <string name="meals_invalid_calories">Enter 1 to 10,000 kcal.</string>  <!-- invalid calories -->
+    <string name="meals_saving">Saving meal…</string>                       <!-- saving -->
+    <string name="meals_saved">Meal saved.</string>                         <!-- saved -->
+    <string name="meals_unconfirmed">
+        Could not confirm the save. Reconnect and check the week of %1$s
+        before saving again.
+    </string>                                                               <!-- uncertain save -->
+    <string name="meals_deleting">Deleting meal…</string>                   <!-- deleting -->
+    <string name="meals_removed">Meal deleted.</string>                     <!-- removed -->
+    <string name="meals_loading">Loading meals…</string>                    <!-- loading -->
+</resources>                                                                <!-- End of meals text -->

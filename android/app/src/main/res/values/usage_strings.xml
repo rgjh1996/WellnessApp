@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>                                      <!-- Author: ryan. -->
+<resources>                                                                 <!-- usage copy. -->
+    <string name="usage_title">Screen time</string>                         <!-- Page title. -->
+    <string name="usage_back">Back</string>                                 <!-- Return to the previous page. -->
+    <string name="usage_refresh">Refresh screen time</string>               <!-- Reload local data. -->
+    <string name="usage_today">Today on this device</string>                <!-- Label the current measurement. -->
+    <string name="usage_weekly">Past 7 days · %1$s recorded</string>        <!-- Sum only measured sessions. -->
+    <string name="usage_chart_label">Daily screen time in minutes</string>  <!-- Unit for the seven-day graph. -->
+    <string name="usage_daily">Daily breakdown</string>                     <!-- Introduce the accessible list. -->
+    <string name="usage_access_title">See your weekly screen time</string>  <!-- Explain why access is useful. -->
+    <string name="usage_open">Open usage access</string>                    <!-- Open Android settings. -->
+    <string name="usage_access">
+        In Settings, select %1$s and turn on usage access. Return here to see your last
+        7 days.
+    </string>                                                               <!-- Use the installed app label in permission instructions. -->
+    <string name="usage_manual">
+        Search Settings for “Usage access” and select %1$s.
+    </string>                                                               <!-- Device lacks a settings shortcut. -->
+    <string name="usage_blocked">
+        Usage access is restricted on this device. You can still use all other
+        features.
+    </string>                                                               <!-- Device policy prevented opening settings. -->
+    <string name="usage_unsupported">
+        Screen time needs Android 9 or later. You can still use all other features.
+    </string>                                                               <!-- Gracefully handle older phones. -->
+    <string name="usage_loading">Reading screen activity…</string>          <!-- Pending device query. -->
+    <string name="usage_error">
+        Couldn’t read screen time. Check usage access in Settings and try again.
+    </string>                                                               <!-- Recovery after a device error. -->
+    <string name="usage_empty">
+        No readings yet. Turn the screen off, unlock your phone and tap Refresh.
+    </string>                                                               <!-- No recorded sessions. -->
+    <string name="usage_missing">No reading</string>                        <!-- Missing time is different from zero. -->
+    <string name="usage_under_minute">&lt; 1 min</string>                   <!-- A recorded session shorter than a minute. -->
+    <string name="usage_minutes">%1$d min</string>                          <!-- Short durations. -->
+    <string name="usage_hours">%1$d h %2$d min</string>                     <!-- Hours and remaining minutes. -->
+    <string name="usage_privacy">On this phone only</string>                <!-- Heading for local data handling. -->
+    <string name="usage_local">
+        Screen time includes everyone using this phone. Wellness reads it here and
+        never uploads your usage history.
+    </string>                                                               <!-- Clarify device scope and privacy. -->
+    <string name="usage_method">What counts?</string>                       <!-- Introduce the estimate. -->
+    <string name="usage_estimate">
+        This estimate includes time when the screen was on and interactive, even on the
+        lock screen. Android may keep only part of the week.
+    </string>                                                               <!-- Describe the source and limitations. -->
+</resources>                                                                <!-- End usage copy. -->

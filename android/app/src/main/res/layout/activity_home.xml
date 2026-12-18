@@ -1,0 +1,227 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">                                       <!-- Author ryan. Keep navigation within reach. -->
+    <ScrollView
+        android:id="@+id/pageScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">                                    <!-- Scroll on smaller screens. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="16dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="24dp">                                 <!-- Consistent page margins. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">                        <!-- Page title and shortcut. -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">                       <!-- Current date. -->
+                    <TextView
+                        style="@style/PageTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_title" />              <!-- Page heading. -->
+
+                    <TextView
+                        android:id="@+id/dateLabel"
+                        style="@style/CaptionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />           <!-- Device date. -->
+                </LinearLayout>                                           <!-- End date. -->
+                <ImageButton
+                    android:id="@+id/refreshButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_refresh"
+                    app:tint="@color/muted"
+                    android:contentDescription="@string/home_refresh" />  <!-- Retry or fetch changes. -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/logButton"
+                    style="@style/PrimaryAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_add"
+                    app:icon="@drawable/ic_plus" />                       <!-- Add a record in one tap. -->
+            </LinearLayout>                                               <!-- End header. -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/loading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                android:visibility="invisible" />                         <!-- Fetching dashboard data. -->
+
+            <TextView
+                android:id="@+id/statusText"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/danger"
+                android:accessibilityLiveRegion="polite"
+                android:visibility="gone" />                              <!-- Explain network problems. -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/checkConnectionButton"
+                style="@style/TextAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_check_connection"
+                app:icon="@drawable/ic_connection"
+                android:visibility="gone" />                              <!-- Open the connection test after a network error. -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false">                          <!-- Keep the two tiles equally wide. -->
+                <include
+                    android:id="@+id/sleepCard"
+                    layout="@layout/metric_card"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp" />                     <!-- First summary. -->
+
+                <include
+                    android:id="@+id/exerciseCard"
+                    layout="@layout/metric_card"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="6dp" />                   <!-- Second summary. -->
+            </LinearLayout>                                               <!-- End row. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false">                          <!-- Keep the two tiles equally wide. -->
+                <include
+                    android:id="@+id/nutritionCard"
+                    layout="@layout/metric_card"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp" />                     <!-- First summary. -->
+
+                <include
+                    android:id="@+id/screenCard"
+                    layout="@layout/metric_card"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="6dp" />                   <!-- Second summary. -->
+            </LinearLayout>                                               <!-- End row. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/hero"
+                app:strokeWidth="0dp">                                    <!-- Latest saved suggestion or invitation to review. -->
+                <ImageView
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitEnd"
+                    android:layout_gravity="end|bottom"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/review_art" />                 <!-- Decorative leaves. -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">                               <!-- Review content. -->
+                    <TextView
+                        android:id="@+id/tipTitle"
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="62dp"
+                        android:textColor="@color/hero_ink"
+                        app:drawableStartCompat="@drawable/ic_spark"
+                        app:drawableTint="@color/hero_soft"
+                        android:drawablePadding="8dp" />                  <!-- Suggestion label. -->
+
+                    <TextView
+                        android:id="@+id/tipText"
+                        style="@style/BodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/hero_soft"
+                        android:layout_marginEnd="74dp"
+                        android:layout_marginTop="6dp" />                 <!-- Plain-language suggestion. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/agentButton"
+                        style="@style/PrimaryAction"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/home_review"
+                        app:backgroundTint="@color/hero_ink"
+                        android:textColor="@color/hero_label"
+                        app:icon="@drawable/ic_chevron"
+                        app:iconTint="@color/hero_label"
+                        app:iconGravity="textEnd" />                      <!-- Open a weekly review. -->
+                </LinearLayout>                                           <!-- End review content. -->
+            </com.google.android.material.card.MaterialCardView>          <!-- End suggestion. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">                          <!-- Seven-day comparison. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:orientation="vertical">                       <!-- Label, chart and navigation cue. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">                <!-- Metric and average. -->
+                        <TextView
+                            android:id="@+id/plotTitle"
+                            style="@style/SectionTitle"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content" />       <!-- Selected metric and units. -->
+
+                        <TextView
+                            android:id="@+id/average"
+                            style="@style/BodyText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold" />                   <!-- Only logged days contribute to the average. -->
+                    </LinearLayout>                                       <!-- End heading. -->
+                    <TextView
+                        android:id="@+id/plotDetail"
+                        style="@style/CaptionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" />                 <!-- Period and instructions. -->
+
+                    <sg.edu.nus.iss.wellness.WeekChartView
+                        android:id="@+id/chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="136dp"
+                        android:layout_marginTop="12dp" />                <!-- Display seven daily readings. -->
+                </LinearLayout>                                           <!-- End plot. -->
+            </com.google.android.material.card.MaterialCardView>          <!-- End trend. -->
+        </LinearLayout>                                                   <!-- End page content. -->
+    </ScrollView>                                                         <!-- End scrolling region. -->
+    <include layout="@layout/bottom_navigation" />                        <!-- Primary destinations. -->
+</LinearLayout>                                                           <!-- End screen. -->

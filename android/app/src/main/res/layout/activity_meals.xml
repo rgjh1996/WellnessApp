@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>                                <!-- Author: ryan -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">                                   <!-- Page and shared navigation -->
+    <ScrollView
+        android:id="@+id/historyScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">                                  <!-- Meal history -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">                             <!-- Scrollable content -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">                    <!-- Page heading -->
+                <TextView
+                    android:id="@+id/titleText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/PageTitle"
+                    android:text="@string/meals_title" />             <!-- Page title -->
+
+                <ImageButton
+                    android:id="@+id/refreshButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/meals_refresh"
+                    android:src="@drawable/ic_refresh"
+                    app:tint="@color/primary" />                      <!-- Reload saved entries -->
+            </LinearLayout>                                           <!-- End page heading -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/newButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/PrimaryAction"
+                android:text="@string/meals_add"
+                app:icon="@drawable/ic_plus"
+                android:layout_marginTop="10dp" />                    <!-- Open the entry form -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/SurfaceCard"
+                android:layout_marginTop="18dp">                      <!-- Week summary -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">                           <!-- Week controls and calories -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">            <!-- Browse by week -->
+                        <ImageButton
+                            android:id="@+id/previousButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/meals_previous"
+                            android:src="@drawable/ic_back"
+                            app:tint="@color/primary" />              <!-- Previous week -->
+
+                        <TextView
+                            android:id="@+id/weekText"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            style="@style/BodyText"
+                            android:gravity="center"
+                            android:textStyle="bold" />               <!-- Current week -->
+
+                        <ImageButton
+                            android:id="@+id/nextButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/meals_next"
+                            android:src="@drawable/ic_chevron"
+                            app:tint="@color/primary" />              <!-- Next week -->
+                    </LinearLayout>                                   <!-- End browse by week -->
+                    <TextView
+                        android:id="@+id/totalText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/PageTitle"
+                        android:gravity="center"
+                        android:textColor="@color/nutrition"
+                        android:visibility="gone" />                  <!-- Logged calories -->
+
+                    <TextView
+                        android:id="@+id/weekCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/CaptionText"
+                        android:text="@string/meals_caption"
+                        android:gravity="center"
+                        android:visibility="gone" />                  <!-- Total meaning -->
+
+                    <sg.edu.nus.iss.wellness.WeekChartView
+                        android:id="@+id/weekChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:layout_marginTop="10dp"
+                        android:visibility="gone" />                  <!-- One bar per day -->
+
+                    <TextView
+                        android:id="@+id/statusText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/BodyText"
+                        android:textColor="@color/danger"
+                        android:accessibilityLiveRegion="polite"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone" />                  <!-- Request feedback -->
+                </LinearLayout>                                       <!-- End week controls and calories -->
+            </com.google.android.material.card.MaterialCardView>      <!-- End week summary -->
+            <TextView
+                android:id="@+id/dailyTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/SectionTitle"
+                android:text="@string/meals_daily"
+                android:layout_marginTop="20dp"
+                android:visibility="gone" />                          <!-- Daily totals -->
+
+            <LinearLayout
+                android:id="@+id/days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">                       <!-- Dated meal cards -->
+            </LinearLayout>                                           <!-- End dated meal cards -->
+        </LinearLayout>                                               <!-- End scrollable content -->
+    </ScrollView>                                                     <!-- End meal history -->
+    <ScrollView
+        android:id="@+id/editorScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">                                    <!-- Add a meal -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">                             <!-- Scrollable content -->
+            <TextView
+                android:id="@+id/editorTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/PageTitle"
+                android:text="@string/meals_add" />                   <!-- Form heading -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:text="@string/meals_instruction"
+                android:layout_marginTop="4dp" />                     <!-- Required fields -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="12dp">                      <!-- Optional photo sources -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cameraButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/SecondaryAction"
+                    android:text="@string/meals_camera"
+                    app:icon="@drawable/ic_camera"
+                    android:layout_marginEnd="5dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp" />                       <!-- Take a meal photo -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/pickButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/SecondaryAction"
+                    android:text="@string/meals_pick"
+                    app:icon="@drawable/ic_photo"
+                    android:layout_marginStart="5dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp" />                       <!-- Pick a photo -->
+            </LinearLayout>                                           <!-- End optional photo sources -->
+            <LinearLayout
+                android:id="@+id/photoPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="14dp"
+                android:visibility="gone">                            <!-- Preview before sending -->
+                <ImageView
+                    android:id="@+id/preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="156dp"
+                    android:contentDescription="@string/meals_preview"
+                    android:scaleType="fitCenter" />                  <!-- Selected image -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/CaptionText"
+                    android:text="@string/meals_consent"
+                    android:layout_marginTop="10dp" />                <!-- Where the photo goes -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/estimateButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SecondaryAction"
+                    android:text="@string/meals_estimate"
+                    app:icon="@drawable/ic_spark"
+                    android:layout_marginTop="10dp" />                <!-- Request an estimate explicitly -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/removeButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/TextAction"
+                    android:text="@string/meals_remove" />            <!-- Discard the preview -->
+            </LinearLayout>                                           <!-- End preview before sending -->
+            <TextView
+                android:id="@+id/photoStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:textColor="@color/danger"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />                          <!-- Request feedback -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:text="@string/meals_date"
+                android:layout_marginTop="16dp"
+                android:labelFor="@id/dateButton"
+                android:textStyle="bold" />                           <!-- Meal date label -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dateButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/SecondaryAction"
+                app:icon="@drawable/ic_calendar"
+                android:layout_marginTop="6dp" />                     <!-- Choose meal date -->
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/nameBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/FieldBox"
+                android:layout_marginTop="14dp"
+                android:hint="@string/meals_name"
+                app:expandedHintEnabled="false"
+                app:placeholderText="@string/meals_example">          <!-- Meal and portion -->
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/nameText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:minHeight="54dp"
+                    android:maxLength="100"
+                    android:imeOptions="actionNext" />                <!-- Input for name -->
+            </com.google.android.material.textfield.TextInputLayout>  <!-- End meal and portion -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/caloriesBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/FieldBox"
+                android:layout_marginTop="14dp"
+                android:hint="@string/meals_calories"
+                app:expandedHintEnabled="false">                      <!-- Calories per portion -->
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/caloriesText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:minHeight="54dp"
+                    android:imeOptions="actionDone" />                <!-- Input for calories -->
+            </com.google.android.material.textfield.TextInputLayout>  <!-- End calories per portion -->
+            <TextView
+                android:id="@+id/editorStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:textColor="@color/danger"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />                          <!-- Request feedback -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/PrimaryAction"
+                android:text="@string/meals_save"
+                app:icon="@drawable/ic_check"
+                android:layout_marginTop="16dp" />                    <!-- Confirm and save details -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancelButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextAction"
+                android:text="@string/meals_cancel"
+                android:layout_marginTop="4dp" />                     <!-- Discard the draft -->
+        </LinearLayout>                                               <!-- End scrollable content -->
+    </ScrollView>                                                     <!-- End add a meal -->
+    <include layout="@layout/bottom_navigation" />                    <!-- Shared destinations -->
+</LinearLayout>                                                       <!-- End page and shared navigation -->

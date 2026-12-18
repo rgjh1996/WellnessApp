@@ -1,0 +1,120 @@
+<resources>                                                                                  <!-- Author ryan. Shared text, controls and page theme. -->
+    <style name="WellnessTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">      <!-- WellnessTheme defaults. -->
+        <item name="colorPrimary">@color/primary</item>                                      <!-- Set the color primary. -->
+        <item name="colorPrimaryVariant">@color/hero</item>                                  <!-- Set the color primary variant. -->
+        <item name="colorOnPrimary">@color/on_primary</item>                                 <!-- Set the color on primary. -->
+        <item name="colorAccent">@color/primary</item>                                       <!-- Set the color accent. -->
+        <item name="colorSecondary">@color/primary</item>                                    <!-- Set the color secondary. -->
+        <item name="colorOnSecondary">@color/on_primary</item>                               <!-- Set the color on secondary. -->
+        <item name="colorOnSurface">@color/ink</item>                                        <!-- Set the color on surface. -->
+        <item name="colorSurface">@color/surface</item>                                      <!-- Set the color surface. -->
+        <item name="colorError">@color/danger</item>                                         <!-- Set the color error. -->
+        <item name="android:windowLightStatusBar">@bool/dark_icons</item>                    <!-- Set the window light status bar. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>                <!-- Set the status bar color. -->
+        <item name="android:windowBackground">@color/canvas</item>                           <!-- Set the window background. -->
+        <item name="android:textColorPrimary">@color/ink</item>                              <!-- Set the text color primary. -->
+        <item name="android:textColorSecondary">@color/muted</item>                          <!-- Set the text color secondary. -->
+        <item name="android:colorBackground">@color/canvas</item>                            <!-- Set the color background. -->
+        <item name="materialButtonStyle">@style/PrimaryAction</item>                         <!-- Set the material button style. -->
+    </style>                                                                                 <!-- End WellnessTheme. -->
+    <style name="BodyText" parent="TextAppearance.MaterialComponents.Body1">                 <!-- BodyText defaults. -->
+        <item name="android:textSize">15sp</item>                                            <!-- Set the text size. -->
+        <item name="android:textColor">@color/ink</item>                                     <!-- Set the text color. -->
+        <item name="android:letterSpacing">0</item>                                          <!-- Set the letter spacing. -->
+        <item name="android:lineSpacingExtra">2dp</item>                                     <!-- Set the line spacing extra. -->
+    </style>                                                                                 <!-- End BodyText. -->
+    <style name="CaptionText" parent="BodyText">                                             <!-- CaptionText defaults. -->
+        <item name="android:textSize">13sp</item>                                            <!-- Set the text size. -->
+        <item name="android:textColor">@color/muted</item>                                   <!-- Set the text color. -->
+    </style>                                                                                 <!-- End CaptionText. -->
+    <style name="SectionTitle" parent="BodyText">                                            <!-- SectionTitle defaults. -->
+        <item name="android:textSize">18sp</item>                                            <!-- Set the text size. -->
+        <item name="android:textStyle">bold</item>                                           <!-- Set the text style. -->
+        <item name="android:letterSpacing">-0.015</item>                                     <!-- Set the letter spacing. -->
+    </style>                                                                                 <!-- End SectionTitle. -->
+    <style name="PageTitle" parent="SectionTitle">                                           <!-- PageTitle defaults. -->
+        <item name="android:textSize">28sp</item>                                            <!-- Set the text size. -->
+        <item name="android:letterSpacing">-0.025</item>                                     <!-- Set the letter spacing. -->
+    </style>                                                                                 <!-- End PageTitle. -->
+    <style name="PrimaryAction" parent="Widget.MaterialComponents.Button">                   <!-- PrimaryAction defaults. -->
+        <item name="android:minHeight">48dp</item>                                           <!-- Set the min height. -->
+        <item name="android:insetTop">0dp</item>                                             <!-- Set the inset top. -->
+        <item name="android:insetBottom">0dp</item>                                          <!-- Set the inset bottom. -->
+        <item name="android:textAllCaps">false</item>                                        <!-- Set the text all caps. -->
+        <item name="android:textSize">15sp</item>                                            <!-- Set the text size. -->
+        <item name="android:letterSpacing">0</item>                                          <!-- Set the letter spacing. -->
+        <item name="android:fontFamily">sans-serif-medium</item>                             <!-- Set the font family. -->
+        <item name="android:paddingLeft">14dp</item>                                         <!-- Set the padding left. -->
+        <item name="android:paddingRight">14dp</item>                                        <!-- Set the padding right. -->
+        <item name="cornerRadius">14dp</item>                                                <!-- Set the corner radius. -->
+        <item name="iconSize">20dp</item>                                                    <!-- Set the icon size. -->
+        <item name="iconGravity">textStart</item>                                            <!-- Set the icon gravity. -->
+        <item name="android:elevation">0dp</item>                                            <!-- Set the elevation. -->
+        <item name="backgroundTint">@color/primary</item>                                    <!-- Set the background tint. -->
+        <item name="android:textColor">@color/on_primary</item>                              <!-- Set the text color. -->
+        <item name="iconTint">@color/on_primary</item>                                       <!-- Set the icon tint. -->
+    </style>                                                                                 <!-- End PrimaryAction. -->
+    <style name="SecondaryAction" parent="Widget.MaterialComponents.Button.OutlinedButton">  <!-- SecondaryAction defaults. -->
+        <item name="android:minHeight">48dp</item>                                           <!-- Set the min height. -->
+        <item name="android:insetTop">0dp</item>                                             <!-- Set the inset top. -->
+        <item name="android:insetBottom">0dp</item>                                          <!-- Set the inset bottom. -->
+        <item name="android:textAllCaps">false</item>                                        <!-- Set the text all caps. -->
+        <item name="android:textSize">15sp</item>                                            <!-- Set the text size. -->
+        <item name="android:letterSpacing">0</item>                                          <!-- Set the letter spacing. -->
+        <item name="android:fontFamily">sans-serif-medium</item>                             <!-- Set the font family. -->
+        <item name="android:paddingLeft">14dp</item>                                         <!-- Set the padding left. -->
+        <item name="android:paddingRight">14dp</item>                                        <!-- Set the padding right. -->
+        <item name="cornerRadius">14dp</item>                                                <!-- Set the corner radius. -->
+        <item name="iconSize">20dp</item>                                                    <!-- Set the icon size. -->
+        <item name="iconGravity">textStart</item>                                            <!-- Set the icon gravity. -->
+        <item name="android:elevation">0dp</item>                                            <!-- Set the elevation. -->
+        <item name="backgroundTint">@color/surface</item>                                    <!-- Set the background tint. -->
+        <item name="android:textColor">@color/primary</item>                                 <!-- Set the text color. -->
+        <item name="iconTint">@color/primary</item>                                          <!-- Set the icon tint. -->
+        <item name="strokeColor">@color/line</item>                                          <!-- Set the stroke color. -->
+        <item name="strokeWidth">1dp</item>                                                  <!-- Set the stroke width. -->
+    </style>                                                                                 <!-- End SecondaryAction. -->
+    <style name="TextAction" parent="Widget.MaterialComponents.Button.TextButton">           <!-- TextAction defaults. -->
+        <item name="android:minHeight">48dp</item>                                           <!-- Set the min height. -->
+        <item name="android:insetTop">0dp</item>                                             <!-- Set the inset top. -->
+        <item name="android:insetBottom">0dp</item>                                          <!-- Set the inset bottom. -->
+        <item name="android:textAllCaps">false</item>                                        <!-- Set the text all caps. -->
+        <item name="android:textSize">15sp</item>                                            <!-- Set the text size. -->
+        <item name="android:letterSpacing">0</item>                                          <!-- Set the letter spacing. -->
+        <item name="android:fontFamily">sans-serif-medium</item>                             <!-- Set the font family. -->
+        <item name="android:paddingLeft">8dp</item>                                          <!-- Set the padding left. -->
+        <item name="android:paddingRight">8dp</item>                                         <!-- Set the padding right. -->
+        <item name="cornerRadius">14dp</item>                                                <!-- Set the corner radius. -->
+        <item name="iconSize">20dp</item>                                                    <!-- Set the icon size. -->
+        <item name="iconGravity">textStart</item>                                            <!-- Set the icon gravity. -->
+        <item name="android:elevation">0dp</item>                                            <!-- Set the elevation. -->
+        <item name="android:textColor">@color/primary</item>                                 <!-- Set the text color. -->
+        <item name="iconTint">@color/primary</item>                                          <!-- Set the icon tint. -->
+    </style>                                                                                 <!-- End TextAction. -->
+    <style name="SurfaceCard" parent="Widget.MaterialComponents.CardView">                   <!-- SurfaceCard defaults. -->
+        <item name="cardBackgroundColor">@color/surface</item>                               <!-- Set the card background color. -->
+        <item name="cardCornerRadius">20dp</item>                                            <!-- Set the card corner radius. -->
+        <item name="cardElevation">1dp</item>                                                <!-- Set the card elevation. -->
+        <item name="strokeWidth">1dp</item>                                                  <!-- Set the stroke width. -->
+        <item name="strokeColor">@color/line</item>                                          <!-- Set the stroke color. -->
+    </style>                                                                                 <!-- End SurfaceCard. -->
+    <style name="FieldBox" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">   <!-- FieldBox defaults. -->
+        <item name="boxCornerRadiusTopStart">14dp</item>                                     <!-- Set the box corner radius top start. -->
+        <item name="boxCornerRadiusTopEnd">14dp</item>                                       <!-- Set the box corner radius top end. -->
+        <item name="boxCornerRadiusBottomStart">14dp</item>                                  <!-- Set the box corner radius bottom start. -->
+        <item name="boxCornerRadiusBottomEnd">14dp</item>                                    <!-- Set the box corner radius bottom end. -->
+        <item name="boxBackgroundColor">@color/surface</item>                                <!-- Set the box background color. -->
+        <item name="hintTextColor">@color/primary</item>                                     <!-- Set the hint text color. -->
+        <item name="android:textColorHint">@color/muted</item>                               <!-- Set the text color hint. -->
+    </style>                                                                                 <!-- End FieldBox. -->
+    <style name="NavLabel" parent="TextAppearance.MaterialComponents.Caption">               <!-- NavLabel defaults. -->
+        <item name="android:textSize">11sp</item>                                            <!-- Set the text size. -->
+        <item name="android:fontFamily">sans-serif-medium</item>                             <!-- Set the font family. -->
+        <item name="android:letterSpacing">0</item>                                          <!-- Set the letter spacing. -->
+    </style>                                                                                 <!-- End NavLabel. -->
+    <style name="NavPill" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">    <!-- NavPill defaults. -->
+        <item name="android:width">54dp</item>                                               <!-- Set the width. -->
+        <item name="android:height">30dp</item>                                              <!-- Set the height. -->
+        <item name="android:color">@color/primary_soft</item>                                <!-- Set the color. -->
+    </style>                                                                                 <!-- End NavPill. -->
+</resources>                                                                                 <!-- End shared styles. -->

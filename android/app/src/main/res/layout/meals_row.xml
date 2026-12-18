@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>       <!-- Author: ryan -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginTop="8dp">          <!-- Single meal -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/line" />  <!-- Divider -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="6dp">      <!-- Meal and delete action -->
+        <TextView
+            android:id="@+id/mealName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/BodyText"
+            android:paddingStart="0dp"
+            android:paddingEnd="8dp" />      <!-- Meal description -->
+
+        <TextView
+            android:id="@+id/mealCalories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/CaptionText"
+            android:gravity="end" />         <!-- Calories -->
+
+        <ImageButton
+            android:id="@+id/deleteButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/meals_delete"
+            android:src="@drawable/ic_delete"
+            app:tint="@color/danger" />      <!-- Confirm meal deletion -->
+    </LinearLayout>                          <!-- End meal and delete action -->
+</LinearLayout>                              <!-- End single meal -->

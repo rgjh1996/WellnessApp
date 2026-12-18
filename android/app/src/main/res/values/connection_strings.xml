@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>                                                 <!-- Author: ryan. -->
+<resources>                                                                            <!-- connection copy. -->
+    <string name="connection_title">Connection</string>                                <!-- Settings page title. -->
+    <string name="connection_back">Back</string>                                       <!-- Back button description. -->
+    <string name="connection_intro">How is this device connected to your PC?</string>  <!-- Prompt for one connection method. -->
+    <string name="connection_usb">Phone via USB</string>                               <!-- Physical device using a cable. -->
+    <string name="connection_wifi">Phone via Wi-Fi</string>                            <!-- Physical device using the same trusted network. -->
+    <string name="connection_emulator">Android Studio emulator</string>                <!-- Emulator on the PC hosting the server. -->
+    <string name="connection_usb_short">USB</string>                                   <!-- Current connection on the sign-in page. -->
+    <string name="connection_wifi_short">Wi-Fi</string>                                <!-- Wireless connection label. -->
+    <string name="connection_emulator_short">Emulator</string>                         <!-- Virtual device connection label. -->
+    <string name="connection_setup">On your PC</string>                                <!-- Instructions change with the selected method. -->
+    <string name="connection_usb_help">
+        Connect a USB data cable, approve USB debugging on your phone and open
+        Run-USB.cmd. Keep the server window open.
+    </string>                                                                          <!-- Cable instructions. -->
+    <string name="connection_wifi_help">
+        Join the same trusted Wi-Fi on both devices. Open Run-WiFi.cmd and enter the
+        address it shows below.
+    </string>                                                                          <!-- Wireless instructions. -->
+    <string name="connection_emulator_help">
+        Open WellnessCA in VS Code. Choose Terminal &gt; Run Task &gt; Run backend. Use
+        F5 instead for debugging. Start the API only once and leave it running.
+    </string>                                                                          <!-- Emulator instructions. -->
+    <string name="connection_switch">
+        Switching connections signs you out on this device.
+    </string>                                                                          <!-- Explain the effect of a successful change. -->
+    <string name="connection_address">PC address</string>                              <!-- Label the wireless address input. -->
+    <string name="connection_example">Example: 192.168.1.20</string>                   <!-- Show the expected IPv4 format. -->
+    <string name="connection_invalid">
+        Enter the private IPv4 address from Run-WiFi.cmd, without a port.
+    </string>                                                                          <!-- Invalid wireless input. -->
+    <string name="connection_test">Test and save</string>                              <!-- Check the server before saving the route. -->
+    <string name="connection_busy">Testing connection…</string>                        <!-- Indicate a pending network request. -->
+    <string name="connection_wrong_api">
+        No Wellness response. Check that the Wellness server is running on the selected
+        PC.
+    </string>                                                                          <!-- The health check failed. -->
+    <string name="connection_changed">Connection saved. Please log in.</string>        <!-- New connection selected. -->
+    <string name="connection_saved">Connection saved.</string>                         <!-- An unauthenticated user changed the route. -->
+    <string name="connection_ok">Connected. Tap Back to continue.</string>             <!-- Current connection confirmed. -->
+    <string name="connection_certificate">
+        This PC uses a different certificate. Install the app built for this PC or use
+        USB.
+    </string>                                                                          <!-- Certificate validation failed. -->
+    <string name="connection_usb_error">
+        Can’t connect. Unlock the phone, check the cable and run Run-USB.cmd again.
+    </string>                                                                          <!-- Cable troubleshooting. -->
+    <string name="connection_wifi_error">
+        Can’t connect. Check the PC address, Wi-Fi network and Windows Firewall.
+    </string>                                                                          <!-- Wireless troubleshooting. -->
+    <string name="connection_emulator_error">
+        Can’t connect. Check that the Wellness server is running on port 5211 on this
+        PC.
+    </string>                                                                          <!-- Emulator troubleshooting. -->
+</resources>                                                                           <!-- End connection copy. -->

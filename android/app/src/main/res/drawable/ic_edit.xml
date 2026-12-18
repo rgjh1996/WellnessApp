@@ -1,0 +1,13 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">                                                                 <!-- Author ryan. Scalable edit icon. -->
+    <path
+        android:strokeWidth="1.9"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4,16 L17,3 Q18,2 19,3 L21,5 Q22,6 21,7 L8,20 3,21 Z M14,6 L18,10" />  <!-- Draw the edit symbol. -->
+</vector>                                                                                        <!-- End icon. -->

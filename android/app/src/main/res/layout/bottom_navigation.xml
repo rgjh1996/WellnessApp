@@ -1,0 +1,17 @@
+<com.google.android.material.bottomnavigation.BottomNavigationView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="68dp"
+    android:saveEnabled="false"
+    app:elevation="6dp"
+    app:itemActiveIndicatorStyle="@style/NavPill"
+    app:itemIconTint="@color/nav_item"
+    app:itemTextColor="@color/nav_item"
+    app:itemTextAppearanceActive="@style/NavLabel"
+    app:itemTextAppearanceInactive="@style/NavLabel"
+    app:itemHorizontalTranslationEnabled="false"
+    app:labelVisibilityMode="labeled"
+    app:menu="@menu/tabs" />  <!-- Author ryan. Keep five named tabs in a consistent order. -->

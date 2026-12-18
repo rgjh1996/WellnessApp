@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>                                                         <!-- Author: ryan. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">   <!-- Message bubble. -->
+    <solid android:color="@color/primary" />                                                   <!-- Use the current theme palette. -->
+    <corners android:radius="18dp" android:topRightRadius="4dp" />                             <!-- Taper the corner near the speaker. -->
+</shape>                                                                                       <!-- End message bubble. -->

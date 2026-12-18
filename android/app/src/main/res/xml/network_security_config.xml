@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>                                  <!-- Android network policy. -->
+<network-security-config>                                               <!-- Author: ryan. -->
+    <base-config cleartextTrafficPermitted="false" />                   <!-- Default to encrypted transport. -->
+    <domain-config cleartextTrafficPermitted="true">                    <!-- Local development routes only. -->
+        <domain includeSubdomains="false">127.0.0.1</domain>            <!-- ADB reverse on USB. -->
+        <domain includeSubdomains="false">10.0.2.2</domain>             <!-- Emulator loopback alias. -->
+    </domain-config>                                                    <!-- End local exceptions. -->
+    <domain-config cleartextTrafficPermitted="false">                   <!-- A Wi-Fi connection must use HTTPS. -->
+        <domain includeSubdomains="false">wellness.home.arpa</domain>   <!-- The app maps this name directly to the entered IP. -->
+        <trust-anchors>                                                 <!-- Limit trust to the paired PC. -->
+            <certificates src="@raw/wellness_pc" />                     <!-- Public certificate only. -->
+        </trust-anchors>                                                <!-- End app trust. -->
+    </domain-config>                                                    <!-- End Wi-Fi policy. -->
+</network-security-config>                                              <!-- End network policy. -->

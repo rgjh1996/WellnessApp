@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>                              <!-- Author: ryan. -->
+<resources>                                                         <!-- Repeated dimensions and text styles. -->
+    <style name="ChatColumn">                                       <!-- Group the title, transcript and composer. -->
+        <item name="android:layout_width">match_parent</item>       <!-- Use all available width. -->
+        <item name="android:layout_height">wrap_content</item>      <!-- Let text grow with font size. -->
+        <item name="android:orientation">vertical</item>            <!-- Stack related content. -->
+    </style>                                                        <!-- End column defaults. -->
+    <style name="ChatStarter" parent="SecondaryAction">             <!-- A ready-to-edit question. -->
+        <item name="android:layout_width">match_parent</item>       <!-- Align the three choices. -->
+        <item name="android:layout_height">wrap_content</item>      <!-- Permit two-line prompts. -->
+        <item name="android:minHeight">54dp</item>                  <!-- Comfortable touch target. -->
+        <item name="android:layout_marginTop">8dp</item>            <!-- Separate adjacent questions. -->
+        <item name="android:gravity">start|center_vertical</item>   <!-- Put the text next to each icon. -->
+        <item name="android:paddingStart">16dp</item>               <!-- Inset the icon. -->
+        <item name="android:paddingEnd">12dp</item>                 <!-- Preserve room at the trailing edge. -->
+        <item name="iconGravity">start</item>                       <!-- Line up the icons. -->
+        <item name="iconPadding">12dp</item>                        <!-- Separate icons and questions. -->
+        <item name="android:textColor">@color/ink</item>            <!-- Readable in both themes. -->
+    </style>                                                        <!-- End suggested question. -->
+    <style name="ChatBubble" parent="BodyText">                     <!-- Shared message typography. -->
+        <item name="android:layout_width">wrap_content</item>       <!-- Fit short replies to the text. -->
+        <item name="android:layout_height">wrap_content</item>      <!-- Allow full replies. -->
+        <item name="android:paddingLeft">15dp</item>                <!-- Leave room inside the corners. -->
+        <item name="android:paddingRight">15dp</item>               <!-- Match the left inset on older phones. -->
+        <item name="android:paddingBottom">12dp</item>              <!-- Inset the final line. -->
+        <item name="android:paddingTop">12dp</item>                 <!-- Give each line breathing space. -->
+        <item name="android:layout_marginTop">4dp</item>            <!-- Group the message with its label. -->
+        <item name="android:textIsSelectable">true</item>           <!-- Allow copying a useful reply. -->
+        <item name="android:lineSpacingExtra">3dp</item>            <!-- Separate lines of longer answers. -->
+    </style>                                                        <!-- End conversation body style. -->
+    <style name="ChatSender" parent="CaptionText">                  <!-- Speakers and exchange time. -->
+        <item name="android:layout_width">wrap_content</item>       <!-- Fit the sender name. -->
+        <item name="android:layout_height">wrap_content</item>      <!-- Follow font scaling. -->
+        <item name="android:layout_marginTop">12dp</item>           <!-- Separate it from the last message. -->
+        <item name="android:textStyle">bold</item>                  <!-- Distinguish metadata from the body. -->
+    </style>                                                        <!-- End speaker style. -->
+</resources>                                                        <!-- End chat styles. -->

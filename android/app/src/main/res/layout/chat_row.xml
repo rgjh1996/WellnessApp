@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>                <!-- Author: ryan. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/ChatColumn"
+    android:paddingBottom="6dp">                      <!-- One exchange per row. -->
+    <TextView
+        style="@style/ChatSender"
+        android:layout_gravity="end"
+        android:text="@string/chat_you" />            <!-- The question is on the right. -->
+
+    <TextView
+        android:id="@+id/questionBubble"
+        style="@style/ChatBubble"
+        android:layout_gravity="end"
+        android:layout_marginStart="32dp"
+        android:background="@drawable/chat_question"
+        android:textColor="@color/on_primary" />      <!-- Outgoing message. -->
+
+    <TextView
+        android:id="@+id/replyLabel"
+        style="@style/ChatSender"
+        android:textColor="@color/primary" />         <!-- Assistant and local timestamp. -->
+
+    <TextView
+        android:id="@+id/replyBubble"
+        style="@style/ChatBubble"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/chat_reply" />  <!-- Reply starts at the left edge. -->
+</LinearLayout>                                       <!-- End exchange. -->

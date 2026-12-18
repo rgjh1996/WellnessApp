@@ -1,0 +1,14 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">                                      <!-- Author ryan. Scalable camera icon. -->
+    <path
+        android:strokeWidth="1.9"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4,7 H7 L9,4 H15 L17,7 H20 Q22,7 22,9 V18 Q22,20 20,20 H4 Q2,20 2,18 V9
+            Q2,7 4,7 Z M16,13 A4,4 0,1 1,8 13 A4,4 0,1 1,16 13 Z" />  <!-- Draw the camera symbol. -->
+</vector>                                                             <!-- End icon. -->

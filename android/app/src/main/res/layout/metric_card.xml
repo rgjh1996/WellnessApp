@@ -1,0 +1,61 @@
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/SurfaceCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    app:checkedIcon="@null">                               <!-- Author ryan. Reusable dashboard tile. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">                            <!-- Keep each value next to its label. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">             <!-- Icon and metric. -->
+            <ImageView
+                android:id="@+id/symbol"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:importantForAccessibility="no" />  <!-- The adjacent text describes this symbol. -->
+
+            <TextView
+                android:id="@+id/label"
+                style="@style/BodyText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" />  <!-- Metric name. -->
+        </LinearLayout>                                    <!-- End header. -->
+        <TextView
+            android:id="@+id/reading"
+            style="@style/PageTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:layout_marginTop="7dp" />              <!-- Value and unit. -->
+
+        <TextView
+            android:id="@+id/detail"
+            style="@style/CaptionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" />              <!-- Goal or source. -->
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            app:trackCornerRadius="3dp"
+            app:trackThickness="5dp"
+            android:visibility="gone" />                   <!-- Show progress only for metrics with goals. -->
+    </LinearLayout>                                        <!-- End contents. -->
+</com.google.android.material.card.MaterialCardView>       <!-- End tile. -->

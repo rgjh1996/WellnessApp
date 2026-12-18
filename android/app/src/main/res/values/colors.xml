@@ -1,0 +1,24 @@
+<resources>                                       <!-- Author ryan. Light appearance. -->
+    <color name="canvas">#F5F7FA</color>          <!-- Window and page background. -->
+    <color name="surface">#FFFFFF</color>         <!-- Card and text field background. -->
+    <color name="ink">#172B4D</color>             <!-- Headings, values and main text. -->
+    <color name="muted">#506379</color>           <!-- Secondary text and chart labels. -->
+    <color name="primary">#0F766E</color>         <!-- Selected tabs, links and icons. -->
+    <color name="on_primary">#FFFFFF</color>      <!-- Content on a filled action. -->
+    <color name="primary_soft">#DEF5F0</color>    <!-- Selected control background. -->
+    <color name="line">#DFE6EE</color>            <!-- Card outlines and chart guides. -->
+    <color name="sleep">#5755CF</color>           <!-- Sleep label and chart. -->
+    <color name="sleep_soft">#EEEDFF</color>      <!-- Sleep icon background. -->
+    <color name="exercise">#137C48</color>        <!-- Exercise label and chart. -->
+    <color name="exercise_soft">#E2F7EB</color>   <!-- Exercise icon background. -->
+    <color name="nutrition">#AE5705</color>       <!-- Meal label and chart. -->
+    <color name="nutrition_soft">#FFF0DC</color>  <!-- Meal icon background. -->
+    <color name="screen">#2367CA</color>          <!-- Screen time label and chart. -->
+    <color name="screen_soft">#E6F0FF</color>     <!-- Screen time icon background. -->
+    <color name="danger">#BB3040</color>          <!-- Destructive actions and error messages. -->
+    <color name="hero">#0B615D</color>            <!-- Wellness review background. -->
+    <color name="hero_ink">#FFFFFF</color>        <!-- Content on the wellness review. -->
+    <color name="hero_soft">#CDF6EC</color>       <!-- Wellness review accents. -->
+    <color name="hero_label">#085652</color>      <!-- Label on the white review action. -->
+    <bool name="dark_icons">true</bool>           <!-- Match status bar icons to the background. -->
+</resources>                                      <!-- End palette. -->

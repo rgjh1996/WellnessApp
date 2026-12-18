@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>                                                            <!-- Author: ryan. -->
+<resources>                                                                                       <!-- login copy. -->
+    <string name="login_brand">Wellness</string>                                                  <!-- App name on the opening screen. -->
+    <string name="login_tagline">Sleep, movement and meals in one place.</string>                 <!-- Introduce the three main logs. -->
+    <string name="login_welcome">Welcome back</string>                                            <!-- Sign-in heading. -->
+    <string name="login_username">Username</string>                                               <!-- Persistent label above the username. -->
+    <string name="login_password">Password</string>                                               <!-- Persistent label above the password. -->
+    <string name="login_submit">Log in</string>                                                   <!-- Primary action. -->
+    <string name="login_wait">Logging in…</string>                                                <!-- Feedback while contacting the API. -->
+    <string name="login_connection">Connection · %1$s</string>                                    <!-- Current transport and link to settings. -->
+    <string name="login_need_user">Enter your username.</string>                                  <!-- Inline username validation. -->
+    <string name="login_need_password">Enter your password.</string>                              <!-- Inline password validation. -->
+    <string name="login_invalid">Check your username and password, then try again.</string>       <!-- Authentication rejected. -->
+    <string name="login_offline">Can’t reach your PC. Tap Connection to test the link.</string>   <!-- Server offline or timed out. -->
+    <string name="login_failed">Sign-in failed. Try again or test your connection.</string>       <!-- Other server failures. -->
+</resources>                                                                                      <!-- End login copy. -->

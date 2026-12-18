@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>                                        <!-- Author: ryan. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">                                           <!-- Keep navigation fixed below the settings. -->
+    <ScrollView
+        android:id="@+id/settingsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">                                            <!-- Reach every setting on small screens. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="20dp">                                     <!-- Align with the other tabs. -->
+            <TextView
+                style="@style/PageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_more" />                            <!-- Page title. -->
+
+            <TextView
+                android:id="@+id/accountText"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/muted"
+                android:layout_marginTop="4dp" />                             <!-- Identify the signed-in account. -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp">                              <!-- Account-specific targets. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">                                   <!-- Group fields with the save action. -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        app:drawableStartCompat="@drawable/ic_goal"
+                        app:drawableTint="@color/primary"
+                        android:drawablePadding="8dp"
+                        android:text="@string/more_goals" />                  <!-- Daily goals. -->
+
+                    <TextView
+                        style="@style/CaptionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/more_detail" />                 <!-- Explain how the targets are used. -->
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/sleepBox"
+                        style="@style/FieldBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:hint="@string/more_sleep">                    <!-- Keep the unit visible while typing. -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sleepGoalText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:inputType="numberDecimal"
+                            android:digits="0123456789.,"
+                            android:singleLine="true"
+                            android:imeOptions="actionNext" />                <!-- Accept hours including fractions. -->
+                    </com.google.android.material.textfield.TextInputLayout>  <!-- End sleep target. -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/exerciseBox"
+                        style="@style/FieldBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/more_exercise">                 <!-- Show exercise validation inline. -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/exerciseGoalText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:inputType="number"
+                            android:singleLine="true"
+                            android:imeOptions="actionDone" />                <!-- Whole minutes only. -->
+                    </com.google.android.material.textfield.TextInputLayout>  <!-- End exercise target. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/saveButton"
+                        style="@style/PrimaryAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        app:icon="@drawable/ic_check"
+                        android:text="@string/more_save" />                   <!-- Save both targets together. -->
+                </LinearLayout>                                               <!-- End target fields. -->
+            </com.google.android.material.card.MaterialCardView>              <!-- End daily goals. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">                              <!-- Theme preferences for this device. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="8dp">                              <!-- Group appearance choices. -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/more_appearance" />             <!-- Theme heading. -->
+
+                    <RadioGroup
+                        android:id="@+id/themeGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">                     <!-- Exactly one theme is active. -->
+                        <RadioButton
+                            android:id="@+id/systemButton"
+                            android:layout_width="0dp"
+                            android:layout_weight="1.2"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:textColor="@color/ink"
+                            android:text="@string/more_device" />             <!-- Follow Android appearance. -->
+
+                        <RadioButton
+                            android:id="@+id/lightButton"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:textColor="@color/ink"
+                            android:text="@string/more_light" />              <!-- Use light colours. -->
+
+                        <RadioButton
+                            android:id="@+id/darkButton"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:textColor="@color/ink"
+                            android:text="@string/more_dark" />               <!-- Use dark colours. -->
+                    </RadioGroup>                                             <!-- End appearance choices. -->
+                </LinearLayout>                                               <!-- End theme settings. -->
+            </com.google.android.material.card.MaterialCardView>              <!-- End appearance. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">                              <!-- Device-specific tools. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="8dp">                              <!-- Leave generous touch targets. -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/more_phone" />                  <!-- Device settings heading. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/usageButton"
+                        style="@style/TextAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        app:icon="@drawable/ic_screen"
+                        app:iconGravity="start"
+                        app:iconTint="@color/screen"
+                        app:iconPadding="12dp"
+                        android:textColor="@color/ink"
+                        android:text="@string/more_usage" />                  <!-- View on-device usage. -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/line" />                   <!-- Separate the two actions. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/connectionButton"
+                        style="@style/TextAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        app:icon="@drawable/ic_connection"
+                        app:iconGravity="start"
+                        app:iconPadding="12dp"
+                        android:textColor="@color/ink"
+                        android:text="@string/more_server" />                 <!-- Check the PC link. -->
+                </LinearLayout>                                               <!-- End device tools. -->
+            </com.google.android.material.card.MaterialCardView>              <!-- End device settings. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/logoutButton"
+                style="@style/TextAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textColor="@color/danger"
+                app:icon="@drawable/ic_logout"
+                app:iconTint="@color/danger"
+                android:text="@string/more_signout" />                        <!-- End the current session. -->
+        </LinearLayout>                                                       <!-- End the settings column. -->
+    </ScrollView>                                                             <!-- End scrolling area. -->
+    <include layout="@layout/bottom_navigation" />                            <!-- Shared bottom navigation. -->
+</LinearLayout>                                                               <!-- End More. -->

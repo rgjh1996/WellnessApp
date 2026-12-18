@@ -1,0 +1,44 @@
+WellnessCA for Windows x64 | Dependency checklist
+Open Setup.cmd in the extracted WellnessCA folder. Use it for installation.
+Press Enter for the full installation, B for basic setup or C to check only.
+For a non-installing check in a terminal use .\Setup.cmd -CheckOnly
+
+Included in the download
+  Signed debug APK, source, Gradle wrapper and PowerShell setup scripts.
+
+Before starting
+  Windows PowerShell 5.1 on 64-bit Windows 10/11 (Intel or AMD).
+  Internet access for missing packages. Allow around 12 GB free for full setup.
+
+Checked or prepared by Setup.cmd
+  .NET 10 SDK, ASP.NET Core 10 and .NET 10 runtime.
+  NuGet restores backend dependencies from backend\WellnessApi.csproj.
+  MySQL 8.0 or 8.4, Microsoft Visual C++ x64 runtime if required.
+  Managed MySQL selects a free loopback port starting at 3308.
+  Private database credentials in .env.local. Keep this file private.
+  On startup, the API upgrades existing Records columns to allow missing values.
+  A custom MySQL account needs CREATE for tables and ALTER for this upgrade.
+  The managed installation provides these permissions automatically.
+  Android SDK Platform-Tools (adb) for USB. Google terms require approval.
+  Ollama with llama3.2:3b-instruct-q4_K_M for chat and wellness reviews.
+  Ollama with qwen3-vl:2b-instruct for meal photo estimates.
+  Basic setup skips AI downloads. Run full setup later to add them.
+  The API listens on 127.0.0.1:5211. MySQL and Ollama stay on the PC.
+
+You supply
+  A recent Android phone, USB data cable, USB debugging and approval on the phone.
+  On some devices Windows also needs the manufacturer's USB driver.
+  Android 7+ can install the APK. Screen time needs Android 9+ and Usage access.
+  The PC must stay awake and connected. The APK does not include a server.
+
+Only for development or pairing a different PC over Wi-Fi
+  Android Studio, SDK Platform 37, JDK 25, AGP 9.5.3, Gradle wrapper 9.6.0.
+  Android Emulator and a system image only if using a virtual phone.
+  Generate this PC's Wi-Fi certificate and rebuild the APK before first Wi-Fi use.
+  VS Code with C# or Visual Studio are optional for editing and debugging.
+  Optional API tests use Python 3 (3.10+ recommended) and a fresh test database.
+  tests\check_features.py --records needs no AI. Use --demo for Ollama checks.
+
+Tool versions, checksums and download locations are in setup\Setup-Tools.ps1
+and setup\Setup-Database.ps1. Missing portable tools use the local Windows
+profile. Keep the extracted solution and %LOCALAPPDATA%\WellnessCA intact.

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>                            <!-- Author: ryan. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">                               <!-- Apply system insets here. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">                              <!-- Fixed navigation and refresh. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backButton"
+            style="@style/TextAction"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="0dp"
+            app:icon="@drawable/ic_back"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            android:contentDescription="@string/usage_back" />    <!-- Return to the dashboard. -->
+
+        <TextView
+            style="@style/PageTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="@string/usage_title" />                 <!-- Screen time heading. -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/refreshButton"
+            style="@style/TextAction"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="0dp"
+            app:icon="@drawable/ic_refresh"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            android:contentDescription="@string/usage_refresh"
+            android:visibility="gone" />                          <!-- Recheck device readings. -->
+    </LinearLayout>                                               <!-- End header. -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">                                <!-- Keep the chart and all seven days accessible. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="28dp">                         <!-- Space the report sections. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">             <!-- Show a reading or the access instructions. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">                       <!-- Report content. -->
+                    <TextView
+                        android:id="@+id/summaryTitle"
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        app:drawableStartCompat="@drawable/ic_screen"
+                        app:drawableTint="@color/screen"
+                        android:drawablePadding="10dp"
+                        android:text="@string/usage_title" />     <!-- Explain the current state. -->
+
+                    <TextView
+                        android:id="@+id/todayText"
+                        style="@style/PageTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/screen"
+                        android:textSize="32sp"
+                        android:visibility="gone" />              <!-- Show the current local day. -->
+
+                    <TextView
+                        android:id="@+id/statusText"
+                        style="@style/BodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/usage_loading" />   <!-- Weekly total, access steps or recovery advice. -->
+
+                    <TextView
+                        android:id="@+id/chartLabel"
+                        style="@style/CaptionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/usage_chart_label"
+                        android:visibility="gone" />              <!-- Label the chart units. -->
+
+                    <sg.edu.nus.iss.wellness.WeekChartView
+                        android:id="@+id/usageChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:layout_marginTop="4dp"
+                        android:visibility="gone" />              <!-- Seven days of minutes from oldest to newest. -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/accessButton"
+                        style="@style/PrimaryAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:text="@string/usage_open"
+                        android:layout_marginTop="18dp"
+                        app:icon="@drawable/ic_settings"
+                        android:visibility="gone" />              <!-- Opt in through Android settings. -->
+                </LinearLayout>                                   <!-- End report content. -->
+            </com.google.android.material.card.MaterialCardView>  <!-- End summary. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/dailyCard"
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone">                        <!-- Text alternative to the graph. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">                       <!-- Stack the daily totals. -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/usage_daily" />     <!-- Introduce the daily list. -->
+
+                    <LinearLayout
+                        android:id="@+id/days"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />         <!-- Populate today first. -->
+                </LinearLayout>                                   <!-- End daily list. -->
+            </com.google.android.material.card.MaterialCardView>  <!-- End daily card. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SurfaceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/screen_soft"
+                app:strokeWidth="0dp">                            <!-- Explain privacy before the user grants access. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">                       <!-- Privacy text. -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/usage_privacy" />   <!-- State the device scope. -->
+
+                    <TextView
+                        style="@style/BodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/usage_local" />     <!-- Explain where history stays. -->
+                </LinearLayout>                                   <!-- End privacy content. -->
+            </com.google.android.material.card.MaterialCardView>  <!-- End privacy card. -->
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/usage_method" />            <!-- Describe how to interpret the report. -->
+
+            <TextView
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/usage_estimate"
+                android:textColor="@color/muted" />               <!-- Explain the lock screen and partial history. -->
+        </LinearLayout>                                           <!-- End report column. -->
+    </ScrollView>                                                 <!-- End scrollable report. -->
+</LinearLayout>                                                   <!-- End screen time page. -->

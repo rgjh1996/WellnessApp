@@ -1,0 +1,14 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">                                                                        <!-- Author ryan. Wellness launcher mark. -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M17,0 H39 Q56,0 56,17 V39 Q56,56 39,56 H17 Q0,56 0,39 V17 Q0,0 17,0 Z" />     <!-- Teal rounded square. -->
+    <path android:fillColor="#94EAD2" android:pathData="M26,41 Q8,37 11,21 Q26,24 26,41 Z"/>            <!-- Small leaf. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,31 C23,18 38,13 45,12 C46,27 42,40 29,41 Q30,31 39,21 Q31,26 27,31 Z" />  <!-- Large leaf and stem. -->
+</vector>                                                                                               <!-- End mark. -->

@@ -1,0 +1,11 @@
+.env.local
+**/bin/
+**/obj/
+**/build/
+**/.gradle/
+**/.idea/
+android/local.properties
+*.user
+**/__pycache__/
+jwt.key
+*.pfx

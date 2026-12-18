@@ -1,0 +1,27 @@
+[versions]                                                                                                               # Author: ryan. Pin library versions.
+agp = "9.5.3"                                                                                                            # Build Android with this plugin.
+coreKtx = "1.19.0"                                                                                                       # Android compatibility helpers.
+junit = "4.13.2"                                                                                                         # Local unit tests.
+junitVersion = "1.3.0"                                                                                                   # JUnit on the device.
+espressoCore = "3.7.0"                                                                                                   # On-device UI checks.
+appcompat = "1.7.1"                                                                                                      # Support themes and widgets.
+material = "1.14.0"                                                                                                      # Material components.
+activityKtx = "1.13.0"                                                                                                   # Activity helpers for Kotlin.
+constraintlayout = "2.2.1"                                                                                               # Constraint-based layouts.
+retrofit = "2.11.0"                                                                                                      # Keep HTTP and JSON versions in sync.
+[libraries]                                                                                                              # Map aliases to libraries.
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version = "1.4.0" }                             # Reuse rows in the chat list.
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }                                       # Insets and keyboard helpers.
+androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version = "1.3.6" }                          # Read camera orientation.
+androidx-lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime", version = "2.10.0" }                     # Lifecycle-aware coroutines.
+junit = { module = "junit:junit", version.ref = "junit" }                                                                # Run local unit tests.
+androidx-junit = { module = "androidx.test.ext:junit", version.ref = "junitVersion" }                                    # Run JUnit on a device.
+androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }               # Interact with views in UI tests.
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }                              # Share themes across Android versions.
+material = { module = "com.google.android.material:material", version.ref = "material" }                                 # Use Material widgets in XML.
+androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activityKtx" }                       # Activity lifecycle helpers.
+androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }  # Use the course layout library.
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }                                      # Turn API interfaces into clients.
+retrofit-converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }                 # Convert Kotlin objects and JSON.
+[plugins]                                                                                                                # Define the plugin alias.
+android-application = { id = "com.android.application", version.ref = "agp" }                                            # Build the Android APK.

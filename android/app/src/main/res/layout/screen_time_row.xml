@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>     <!-- Author: ryan. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp">           <!-- One date and duration. -->
+    <TextView
+        android:id="@+id/dateText"
+        style="@style/BodyText"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp" />  <!-- Local weekday and date. -->
+
+    <TextView
+        android:id="@+id/durationText"
+        style="@style/BodyText"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:textStyle="bold" />        <!-- Right-align the daily reading. -->
+</LinearLayout>                            <!-- End daily row. -->

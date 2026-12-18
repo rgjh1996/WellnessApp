@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>            <!-- Author: ryan. Keep local sessions on this device. -->
+<data-extraction-rules>                           <!-- Android 12 and newer. -->
+    <cloud-backup>                                <!-- Exclude app data from cloud backups. -->
+        <exclude domain="sharedpref" path="." />  <!-- Tokens, goals and connection. -->
+        <exclude domain="root" path="." />        <!-- Other private files. -->
+    </cloud-backup>                               <!-- End backup exclusions. -->
+    <device-transfer>                             <!-- A new phone requires a new login. -->
+        <exclude domain="sharedpref" path="." />  <!-- Leave this device's settings behind. -->
+        <exclude domain="root" path="." />        <!-- Exclude other app files. -->
+    </device-transfer>                            <!-- End transfer exclusions. -->
+</data-extraction-rules>                          <!-- End rules. -->

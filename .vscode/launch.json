@@ -1,0 +1,16 @@
+{                                                                                        // VS Code debugger configuration supports comments.
+    "version": "0.2.0",                                                                  // Launch configuration version.
+    "configurations": [                                                                  // Available debugging configurations.
+        {                                                                                // Start the .NET debugger.
+            "name": "Wellness API",                                                      // Displayed configuration name.
+            "type": "coreclr",                                                           // Use the Microsoft C# debugger.
+            "request": "launch",                                                         // Start the backend.
+            "preLaunchTask": "Build backend",                                            // Compile before launching.
+            "program": "${workspaceFolder}/backend/bin/Debug/net10.0/WellnessApi.exe",   // Windows apphost uses DOTNET_ROOT from the local environment.
+            "cwd": "${workspaceFolder}/backend",                                         // Backend working directory.
+            "envFile": "${workspaceFolder}/.env.local",                                  // Load local configuration without committing secrets.
+            "env": { "ASPNETCORE_URLS": "http://127.0.0.1:5211" },                       // Match Android emulator URL.
+            "console": "integratedTerminal"                                              // Show backend logs in VS Code.
+        }                                                                                // End backend debugger configuration.
+    ]                                                                                    // End configurations.
+}                                                                                        // End launch settings.

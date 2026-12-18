@@ -1,0 +1,25 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="114dp"
+    android:height="146dp"
+    android:viewportWidth="114"
+    android:viewportHeight="146">                                                                     <!-- Author ryan. Botanical detail on the review card. -->
+    <path
+        android:fillColor="#188078"
+        android:pathData="M114,0 Q32,12 45,86 Q58,133 23,146 H114 Z" />                               <!-- Soft curved background. -->
+    <path
+        android:fillColor="#4AB3A0"
+        android:pathData="M65,83 Q56,39 109,19 Q109,69 65,83 M50,111 Q12,105 10,60 Q51,66 50,111" />  <!-- Leaves. -->
+    <path
+        android:fillColor="#8ADAC4"
+        android:pathData="M50,123 Q68,74 114,81 Q98,119 50,123" />                                    <!-- Lower leaf. -->
+    <path
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeColor="#B1EAD3"
+        android:pathData="M30,148 Q58,92 91,44 M45,118 Q39,93 23,78 M41,129 Q74,99 96,91" />          <!-- Delicate stems. -->
+    <path
+        android:fillColor="#DDFFF7"
+        android:pathData="M37,15 Q39,29 50,30 Q39,32 37,45 Q35,32 24,30 Q35,29 37,15 M60,11 L62,17
+            68,19 62,21 60,27 58,21 52,19 58,17 Z" />                                                 <!-- Two highlights. -->
+</vector>                                                                                             <!-- End illustration. -->

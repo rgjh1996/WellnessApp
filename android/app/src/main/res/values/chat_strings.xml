@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>                                                        <!-- Author: ryan. -->
+<resources>                                                                                   <!-- Conversation labels, actions and feedback. -->
+    <string name="chat_title">Assistant</string>                                              <!-- Match the navigation tab. -->
+    <string name="chat_intro">What would you like to ask?</string>                            <!-- Invite the first conversation. -->
+    <string name="chat_prompt">Try a question below or write your own.</string>               <!-- Explain the editable starters. -->
+    <string name="chat_sleep">How can I wind down before bed?</string>                        <!-- Suggest sleep as a topic. -->
+    <string name="chat_exercise">How can I move more at work?</string>                        <!-- Suggested exercise question. -->
+    <string name="chat_routine">How do I build a morning routine?</string>                    <!-- Suggested habits question. -->
+    <string name="chat_loading">Loading your conversation…</string>                           <!-- Initial retrieval. -->
+    <string name="chat_thinking">Preparing a reply…</string>                                  <!-- Wait for the local model. -->
+    <string name="chat_hint">Your question</string>                                           <!-- Floating label for the composer. -->
+    <string name="chat_send">Send question</string>                                           <!-- Screen reader name for the arrow. -->
+    <string name="chat_empty">Type a question before sending.</string>                        <!-- Catch blank input. -->
+    <string name="chat_again">Retry</string>                                                  <!-- Reload without sending another message. -->
+    <string name="chat_note">AI replies are general wellness tips only.</string>              <!-- Clarify the limits of a reply. -->
+    <string name="chat_you">You</string>                                                      <!-- Identify the outgoing speaker. -->
+    <string name="chat_received">%1$s  ·  %2$s</string>                                       <!-- Speaker and local time for this exchange. -->
+    <string name="chat_error">Unable to send. Check your connection and try again.</string>   <!-- Network issue on send. -->
+    <string name="chat_unconfirmed">                                                          <!-- An interrupted request may have reached the server. -->
+        Check for a saved reply before sending again.
+    </string>                                                                                 <!-- Keep the question for manual retry. -->
+    <string name="chat_check">Check history</string>                                          <!-- A read-only check, never a resend. -->
+    <string name="chat_wait_title">Leave while waiting?</string>                              <!-- Confirm leaving during a request. -->
+    <string name="chat_wait_message">                                                         <!-- Explain what can happen after leaving. -->
+        The reply may still be saved. Check your conversation before sending again.
+    </string>                                                                                 <!-- The server might already have processed the question. -->
+    <string name="chat_stay">Keep waiting</string>                                            <!-- Do not interrupt the request. -->
+    <string name="chat_leave">Leave</string>                                                  <!-- Leave without resending. -->
+    <string name="chat_history_error">Could not load this conversation.</string>              <!-- Network issue on load. -->
+</resources>                                                                                  <!-- End conversation text. -->

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>                <!-- Author: ryan -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/SurfaceCard"
+    android:clickable="true"
+    android:focusable="true">                         <!-- One dated record -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="16dp"
+        android:paddingTop="4dp">                     <!-- Record contents -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">        <!-- Day and edit action -->
+            <TextView
+                android:id="@+id/dateLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/BodyText"
+                android:textStyle="bold" />           <!-- Record date -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/editButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/TextAction"
+                android:text="@string/records_edit"
+                app:icon="@drawable/ic_edit"
+                android:minHeight="48dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />           <!-- Edit this entry -->
+        </LinearLayout>                               <!-- End day and edit action -->
+        <TextView
+            android:id="@+id/sleepLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/BodyText"
+            android:paddingTop="4dp"
+            app:drawableStartCompat="@drawable/ic_sleep"
+            android:drawablePadding="10dp"
+            app:drawableTint="@color/sleep"
+            android:gravity="center_vertical" />      <!-- Sleep duration -->
+
+        <TextView
+            android:id="@+id/exerciseLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/BodyText"
+            android:paddingTop="4dp"
+            app:drawableStartCompat="@drawable/ic_exercise"
+            android:drawablePadding="10dp"
+            app:drawableTint="@color/exercise"
+            android:gravity="center_vertical" />      <!-- Activity and duration -->
+
+        <TextView
+            android:id="@+id/noteLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/CaptionText"
+            android:layout_marginTop="10dp"
+            android:maxLines="3"
+            android:ellipsize="end" />                <!-- Notes preview -->
+    </LinearLayout>                                   <!-- End record contents -->
+</com.google.android.material.card.MaterialCardView>  <!-- End one dated record -->
